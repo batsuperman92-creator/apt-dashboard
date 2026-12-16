@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "runAt": null,
+ "runAt": "2026-12-17T08:00:42+09:00",
  "items": {
   "bok": {
    "name": "한국은행 기준금리",
    "freq": "변경 시",
    "unit": "%",
    "source": "한국은행",
-   "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200656",
+   "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
    "points": [
     [
      "2026-11-26",
      3.25
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "mortgage": {
    "name": "주택담보대출 금리",
@@ -29,23 +29,23 @@
      4.98
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "cofix": {
    "name": "신규 취급액 코픽스",
    "freq": "월간",
    "unit": "%",
-   "source": "은행연합회",
-   "url": "https://portal.kfb.or.kr/fingoods/cofix.php",
+   "source": "은행연합회 · 연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261215144300002?section=economy%2Ffinance",
    "points": [
     [
      "2026-11",
      3.74
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "jeonse": {
    "name": "전세자금대출 금리",
@@ -59,8 +59,8 @@
      4.63
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "ktb3": {
    "name": "국고채 3년물 금리",
@@ -74,8 +74,8 @@
      3.475
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "fixed": {
    "name": "고정형 주담대 금리",
@@ -89,8 +89,8 @@
      5.13
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "household": {
    "name": "은행 가계대출 증감",
@@ -104,8 +104,8 @@
      4.7
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "cost-index": {
    "name": "건설공사비지수",
@@ -119,38 +119,38 @@
      139.16
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "base-cost": {
    "name": "기본형건축비",
    "freq": "고시별",
    "unit": "만원/㎡",
-   "source": "국토교통부",
-   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092421",
+   "source": "국토교통부 · KDI 경제교육·정보센터",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?code=M0500&depth1=M0000&depth2=&device=mob&num=286786&pg=&pp=&search_txt=&topic=&type=J",
    "points": [
     [
      "2026-09-15",
      232.8
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "presale": {
    "name": "전국 민간아파트 분양가",
    "freq": "월간",
    "unit": "만원/㎡",
-   "source": "주택도시보증공사",
-   "url": "https://khug.or.kr/houstar/web/p01/03/p010301.jsp?articleId=38815&currentPage=1&mode=S",
+   "source": "주택도시보증공사 · 연합뉴스",
+   "url": "https://www.yna.co.kr/view/AKR20261215170100003?section=economy%2Fall",
    "points": [
     [
      "2026-11",
      619.8
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "rebar": {
    "name": "일반철근 생산자물가지수",
@@ -164,8 +164,8 @@
      170.5
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "readymix": {
    "name": "레미콘 생산자물가지수",
@@ -179,23 +179,23 @@
      132.1
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "private-orders": {
    "name": "민간 주택공사 수주액",
    "freq": "월간",
    "unit": "조원",
-   "source": "대한건설협회",
-   "url": "https://www.cerik.re.kr/uploads/report/3158/%EC%9B%94%EA%B0%84%20%EA%B1%B4%EC%84%A4%EC%8B%9C%EC%9E%A5%EB%8F%99%ED%96%A5%202026%EB%85%84%2012%EC%9B%94%ED%98%B8.pdf#page=6",
+   "source": "대한건설협회 · 한국건설산업연구원",
+   "url": "https://www.cerik.re.kr/uploads/report/3158/%EC%9B%94%EA%B0%84%20%EA%B1%B4%EC%84%A4%EC%8B%9C%EC%9E%A5%EB%8F%99%ED%96%A5%202026%EB%85%84%2012%EC%9B%94%ED%98%B8.pdf#page=5",
    "points": [
     [
      "2026-10",
      8
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "sales": {
    "name": "전국 주택 매매량",
@@ -209,8 +209,8 @@
      53721
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoulSales": {
    "name": "서울 아파트 매매량",
@@ -224,8 +224,8 @@
      4231
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "leases": {
    "name": "전국 주택 전월세 거래량",
@@ -239,8 +239,8 @@
      202921
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "permits": {
    "name": "전국 주택 인허가",
@@ -254,8 +254,8 @@
      28005
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "starts": {
    "name": "전국 주택 착공",
@@ -269,8 +269,8 @@
      24920
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "presales": {
    "name": "전국 공동주택 분양",
@@ -284,8 +284,8 @@
      28545
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "completions": {
    "name": "전국 주택 준공",
@@ -299,8 +299,8 @@
      15074
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "unsold": {
    "name": "전국 미분양 주택",
@@ -314,8 +314,8 @@
      67412
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "unsoldDone": {
    "name": "전국 준공 후 미분양",
@@ -329,8 +329,8 @@
      27545
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoulPermits": {
    "name": "서울 주택 인허가",
@@ -344,8 +344,8 @@
      6523
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoulStarts": {
    "name": "서울 주택 착공",
@@ -359,8 +359,8 @@
      2270
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoulCompletions": {
    "name": "서울 주택 준공",
@@ -374,8 +374,8 @@
      2493
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoul-sale": {
    "name": "서울 아파트 매매가 변동률",
@@ -389,8 +389,8 @@
      -0.05
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "seoul-rent": {
    "name": "서울 아파트 전세가 변동률",
@@ -404,8 +404,8 @@
      0.1
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "kr-sale": {
    "name": "전국 아파트 매매가 변동률",
@@ -419,8 +419,8 @@
      0.02
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "kr-rent": {
    "name": "전국 아파트 전세가 변동률",
@@ -434,8 +434,8 @@
      0.07
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "sale-balance": {
    "name": "전국 아파트 매매수급지수",
@@ -449,8 +449,8 @@
      98.2
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "rent-balance": {
    "name": "전국 아파트 전세수급지수",
@@ -464,8 +464,8 @@
      105.6
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DFEDTARU": {
    "name": "미국 기준금리 상단",
@@ -477,10 +477,14 @@
     [
      "2026-12-15",
      4.25
+    ],
+    [
+     "2026-12-16",
+     4.25
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DGS10": {
    "name": "미국 국채 10년물 금리",
@@ -492,10 +496,14 @@
     [
      "2026-12-14",
      4.86
+    ],
+    [
+     "2026-12-15",
+     4.84
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DGS2": {
    "name": "미국 국채 2년물 금리",
@@ -507,10 +515,14 @@
     [
      "2026-12-14",
      4.72
+    ],
+    [
+     "2026-12-15",
+     4.67
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "ECBDFR": {
    "name": "유로존 예금금리",
@@ -522,10 +534,14 @@
     [
      "2026-12-15",
      2.5
+    ],
+    [
+     "2026-12-16",
+     2.5
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DEXKOUS": {
    "name": "원/달러 환율",
@@ -539,8 +555,8 @@
      1325.28
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DTWEXBGS": {
    "name": "미국 달러 가치 지수",
@@ -554,8 +570,8 @@
      125.1602
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DEXJPUS": {
    "name": "엔/달러 환율",
@@ -569,8 +585,8 @@
      161.33
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "DCOILWTICO": {
    "name": "국제유가 WTI",
@@ -582,10 +598,30 @@
     [
      "2026-12-08",
      84.21
+    ],
+    [
+     "2026-12-09",
+     83.93
+    ],
+    [
+     "2026-12-10",
+     83.75
+    ],
+    [
+     "2026-12-11",
+     79
+    ],
+    [
+     "2026-12-14",
+     79.19
+    ],
+    [
+     "2026-12-15",
+     77.73
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "CPIAUCSL": {
    "name": "미국 소비자물가지수",
@@ -599,8 +635,8 @@
      337.196
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "ratio": {
    "name": "전국 아파트 전세가율",
@@ -614,8 +650,8 @@
      69.2
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "families": {
    "name": "전국 주민등록 세대수",
@@ -629,8 +665,8 @@
      24521268
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "young": {
    "name": "전국 25~39살 인구",
@@ -644,25 +680,207 @@
      9849050
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "same",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   },
   "jobs": {
    "name": "전국 고용률",
    "freq": "월간",
    "unit": "%",
-   "source": "국가데이터처 · 메이크딜",
-   "url": "https://makedeal.co.kr/datalab/demography/emp_rate",
+   "source": "국가데이터처 · 2026년 11월 고용동향",
+   "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156793960",
    "points": [
     [
      "2026-10",
      63.3
+    ],
+    [
+     "2026-11",
+     63.2
     ]
    ],
-   "state": "base",
-   "checkedAt": null
+   "state": "new",
+   "checkedAt": "2026-12-17T08:00:42+09:00"
   }
  },
- "deals": [],
- "dealsAt": null
+ "deals": [
+  {
+   "area": "전북특별자치도 남원시 월락동",
+   "name": "부영2차",
+   "date": "2026-12-15",
+   "size": 48.91,
+   "floor": 11,
+   "price": 11700,
+   "url": "https://eolma.app/buildings/099EB26VBZG0Q/%EC%A0%84%EB%B6%81-%EB%82%A8%EC%9B%90%EC%8B%9C-%EC%9B%94%EB%9D%BD%EB%8F%99-%EB%B6%80%EC%98%812%EC%B0%A8-apt?area=48.91&deal=0AVW833NSXR01",
+   "priorHigh": 11400,
+   "highDate": "2026-08-07",
+   "record": true
+  },
+  {
+   "area": "전북특별자치도 남원시 월락동",
+   "name": "남원월락유탑유블레스킹덤",
+   "date": "2026-12-15",
+   "size": 84.97,
+   "floor": 6,
+   "price": 42800,
+   "url": "https://eolma.app/buildings/099EHM4VC8R04/%EC%A0%84%EB%B6%81-%EB%82%A8%EC%9B%90%EC%8B%9C-%EC%9B%94%EB%9D%BD%EB%8F%99-%EB%82%A8%EC%9B%90%EC%9B%94%EB%9D%BD%EC%9C%A0%ED%83%91%EC%9C%A0%EB%B8%94%EB%A0%88%EC%8A%A4%ED%82%B9%EB%8D%A4-apt?area=84.97&deal=0AVW833NSXR00",
+   "priorHigh": 42500,
+   "highDate": "2026-03-05",
+   "record": true
+  },
+  {
+   "area": "경기도 광주시 고산동",
+   "name": "오포자이디오브(4단지)",
+   "date": "2026-12-15",
+   "size": 62.98,
+   "floor": 17,
+   "price": 57500,
+   "url": "https://eolma.app/buildings/099EHCHGAFG09/%EA%B2%BD%EA%B8%B0-%EA%B4%91%EC%A3%BC%EC%8B%9C-%EA%B3%A0%EC%82%B0%EB%8F%99-%EC%98%A4%ED%8F%AC%EC%9E%90%EC%9D%B4%EB%94%94%EC%98%A4%EB%B8%8C-apt?area=62.98&deal=0AVW81GTTGR02",
+   "priorHigh": 54000,
+   "highDate": "2026-07-21",
+   "record": true
+  },
+  {
+   "area": "서울특별시 은평구 수색동",
+   "name": "e편한세상 수색 에코포레",
+   "date": "2026-12-14",
+   "size": 84.95,
+   "floor": 9,
+   "price": 92500,
+   "url": "https://www.currentq.kr/apt/seoul/eunpyeong-gu",
+   "prevPrice": 89800,
+   "prevDate": "2026-12-12"
+  },
+  {
+   "area": "경기도 평택시 동삭동",
+   "name": "더샵지제역센트럴파크2BL",
+   "date": "2026-12-14",
+   "size": 74.99,
+   "floor": 4,
+   "price": 44300,
+   "url": "https://www.currentq.kr/apt/gyeonggi/pyeongtaek-si",
+   "prevPrice": 44300,
+   "prevDate": "2026-12-12"
+  },
+  {
+   "area": "경기도 광명시 일직동",
+   "name": "광명역푸르지오",
+   "date": "2026-12-14",
+   "size": 103.9,
+   "floor": 22,
+   "price": 150000,
+   "url": "https://eolma.app/record-highs/2026-12-16",
+   "priorHigh": 143250,
+   "highDate": "2026-08-01",
+   "record": true
+  },
+  {
+   "area": "부산광역시 해운대구 좌동",
+   "name": "상록",
+   "date": "2026-12-12",
+   "size": 59.85,
+   "floor": 11,
+   "price": 31500,
+   "url": "https://www.currentq.kr/apt/busan/haeundae-gu",
+   "prevPrice": 28000,
+   "prevDate": "2026-12-08"
+  },
+  {
+   "area": "경기도 하남시 망월동",
+   "name": "미사역파라곤",
+   "date": "2026-12-11",
+   "size": 102.86,
+   "floor": 14,
+   "price": 166000,
+   "url": "https://www.currentq.kr/apt/gyeonggi/hanam-si",
+   "prevPrice": 161000,
+   "prevDate": "2026-12-01"
+  },
+  {
+   "area": "부산광역시 해운대구 반송동",
+   "name": "삼한2",
+   "date": "2026-12-10",
+   "size": 84.9,
+   "floor": 11,
+   "price": 18000,
+   "url": "https://www.currentq.kr/apt/busan/haeundae-gu",
+   "prevPrice": 21000,
+   "prevDate": "2026-12-07"
+  },
+  {
+   "area": "서울특별시 송파구 장지동",
+   "name": "위례아이파크",
+   "date": "2026-12-10",
+   "size": 87.84,
+   "floor": 18,
+   "price": 225000,
+   "url": "https://eolma.app/buildings/099ECQEB0PW0D/%EC%84%9C%EC%9A%B8-%EC%86%A1%ED%8C%8C%EA%B5%AC-%EC%9E%A5%EC%A7%80%EB%8F%99-%EC%9C%84%EB%A1%80%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC-apt?area=87.84&deal=0AVW7YXE78G0E",
+   "priorHigh": 220000,
+   "highDate": "2026-09-23",
+   "record": true
+  },
+  {
+   "area": "경기도 광명시 일직동",
+   "name": "유-플래닛태영데시앙",
+   "date": "2026-12-09",
+   "size": 84.86,
+   "floor": 46,
+   "price": 163000,
+   "url": "https://www.currentq.kr/apt/gyeonggi/gwangmyeong-si",
+   "prevPrice": 165000,
+   "prevDate": "2026-12-05",
+   "priorHigh": 165000,
+   "highDate": "2026-12-05",
+   "record": false
+  },
+  {
+   "area": "서울특별시 은평구 신사동",
+   "name": "신성",
+   "date": "2026-12-08",
+   "size": 61.32,
+   "floor": 4,
+   "price": 46500,
+   "url": "https://ourtown-realty.com/seoul/eunpyeong/apt/11380-71/",
+   "prevPrice": 49000,
+   "prevDate": "2026-12-03"
+  },
+  {
+   "area": "서울특별시 은평구 녹번동",
+   "name": "녹번JR아파트",
+   "date": "2026-12-05",
+   "size": 59.87,
+   "floor": 18,
+   "price": 84000,
+   "url": "https://ourtown-realty.com/seoul/eunpyeong/apt/11380-6/",
+   "prevPrice": 84000,
+   "prevDate": "2026-11-12"
+  },
+  {
+   "area": "경기도 광명시 일직동",
+   "name": "유-플래닛태영데시앙",
+   "date": "2026-12-05",
+   "size": 84.86,
+   "floor": 43,
+   "price": 165000,
+   "url": "https://eolma.app/record-highs/2026-12-16",
+   "priorHigh": 156500,
+   "highDate": "2026-10-07",
+   "record": true
+  },
+  {
+   "area": "경기도 하남시 덕풍동",
+   "name": "하남더샵센트럴뷰",
+   "date": "2026-12-04",
+   "size": 84.94,
+   "floor": 14,
+   "price": 124000,
+   "url": "https://eolma.app/buildings/099ED53E1M007/%EA%B2%BD%EA%B8%B0-%ED%95%98%EB%82%A8%EC%8B%9C-%EB%8D%95%ED%92%8D%EB%8F%99-%ED%95%98%EB%82%A8%EB%8D%94%EC%83%B5%EC%84%BC%ED%8A%B8%EB%9F%B4%EB%B7%B0-apt?area=84.94&deal=0AVW816DS3403",
+   "prevPrice": 123000,
+   "prevDate": "2026-11-30",
+   "priorHigh": 123000,
+   "highDate": "2026-11-30",
+   "record": true
+  }
+ ],
+ "dealsAt": "2026-12-17T08:00:42+09:00"
 }
