@@ -216,7 +216,7 @@ function restore(){try{applyData(stored)}catch{stored={}}}
 function sourceText(x){
  let e=stored?.items?.[x.id],label=({base:'최초 수록',new:'새 발표 반영',same:'공표값 유지',failed:'조회 실패 · 이전 값 유지',pending:'다음 발표 대기',corrected:'수정치 반영'})[e?.state]||'저장 자료';
  let time=e?.checkedAt||null;
- return label+' · '+(time?'마지막 확인 '+formatTime(time)+' (한국 시각)':'최초 수록 2026.12.16')+(e?.state==='failed'&&runTime?' · 조회 시도 '+formatTime(runTime):'')
+ return (label==='최초 수록'&&!time?'':label+' · ')+(time?'마지막 확인 '+formatTime(time)+' (한국 시각)':'최초 수록 2026.12.16')+(e?.state==='failed'&&runTime?' · 조회 시도 '+formatTime(runTime):'')
 }
 function stamp(){
  const old=runTime&&Date.now()-Date.parse(runTime)>17*3600000;
@@ -249,9 +249,9 @@ function statusInfo(){
  (failed.length?'<h3>확인하지 못한 지표</h3><p>'+esc(failed.join(', '))+' 지표는 이전 값을 유지했습니다.</p>':'')+
  '<h3>기준일과 확인 시각</h3><p>기준일은 실제 통계의 대상 시점입니다. 발표 주기에 따라 매일 값이 바뀌지 않을 수 있습니다. 지표 상세 화면 아래에서 마지막으로 확인한 시각과 원문을 볼 수 있습니다.</p><h3>숫자와 색상</h3><p><span class="up">▲ 상승</span>과 <span class="down">▼ 하락</span>은 직전 관측값과의 차이입니다. 예를 들어 연 4.88%에서 4.98%가 되면 0.10%포인트(%p) 올랐습니다. 작은 그래프는 최근 최대 16개 관측값(일간은 30개)을 보여줍니다. 가로 간격은 관측 순서, 세로 범위는 지표마다 다릅니다.</p><h3>저장과 공유</h3><p>관심 목록과 대출 계산 입력값은 공유되지 않습니다. 통계를 해석할 때는 발표 시차와 조사 대상, 기준 시점 변경에 유의하세요.</p>');
 }
-setInterval(()=>{if(!document.hidden&&!localFile)update()},900000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!localFile&&Date.now()-lastAttempt>60000)update()});
-window.addEventListener('online',()=>{if(!localFile)update()});
+setInterval(()=>{if(!document.hidden)update()},900000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastAttempt>60000)update()});
+window.addEventListener('online',()=>{update()});
 
 function modal(title,html){$('modTitle').textContent=title;$('modBody').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
 const prov=s=>({'서울특별시':'서울','경기도':'경기','강원특별자치도':'강원','충청북도':'충북','충청남도':'충남','전북특별자치도':'전북','전라북도':'전북','전라남도':'전남','경상북도':'경북','경상남도':'경남','세종특별자치시':'세종','제주특별자치도':'제주'})[s]||s.replace('광역시','');
@@ -278,7 +278,7 @@ function calcTrades(){
   let prev=groups.get(aptKey(x)).filter(t=>t.date<x.date),latest=prev[0]?.date,previous=prev.filter(y=>y.date===latest);
   x.exact=Number.isInteger(x.prevPrice)&&x.prevPrice>0&&x.prevDate<x.date&&(!latest||x.prevDate>=latest);
   x.earlier=x.exact?x.prevDate:latest;
-  let prices=x.exact?[x.prevPrice]:previous.map(t=>t.price);
+  let prices=previous.length&&latest===x.earlier?[...previous.map(t=>t.price),...(x.exact?[x.prevPrice]:[])]:x.exact?[x.prevPrice]:previous.map(t=>t.price);if(prices.length>1&&Math.min(...prices)!==Math.max(...prices))x.exact=false;
   x.low=prices.length?Math.min(...prices):null;x.high=prices.length?Math.max(...prices):null;
   x.pastPeak=prev.length?Math.max(...prev.map(y=>y.price)):null;
   x.peak=Number.isInteger(x.priorHigh)&&x.priorHigh>0&&x.highDate<x.date&&(!x.pastPeak||x.priorHigh>=x.pastPeak)&&(!x.high||x.priorHigh>=x.high)?x.priorHigh:null;
@@ -296,14 +296,20 @@ function priceRange(x){return x.low===x.high?won(x.low):won(x.low)+'~'+won(x.hig
 function diffWon(a,b){let v=a-b;return v===0?'변동 없음':(v>0?'+':'−')+won(Math.abs(v))+' ('+(v>0?'+':'')+fmt(v/b*100,1)+'%)'}
 function vs(x){
  if(!x.low)return x.isRecord?'이전 최고가 대비 '+diffWon(x.price,x.peak):'이전 가격 미확인';
- if(x.low!==x.high)return '직전일 '+priceRange(x);
+ if(x.low!==x.high)return '직전 수록일 '+priceRange(x);
  return diffWon(x.price,x.low)
+}
+const tradeModes={compare:'비교 가능',all:'전체',record:'신고가',up:'상승',down:'하락',flat:'보합'};
+function tradeHash(){
+ let q=$('tradeQ').value.trim(),r=$('tradeRegion').value,mode=Object.keys(tradeModes).find(k=>tradeModes[k]===tradeMode);
+ return '#trades'+(mode&&mode!=='compare'?'&trend='+mode:(q||r?'&trend=compare':''))+(q?'&apt='+encodeURIComponent(q):'')+(r?'&region='+encodeURIComponent(r):'')
 }
 function renderTradePage(){
  calcTrades();showN=30;
  let r=[...new Set(tradeList.map(x=>x.region))].sort((a,b)=>a.localeCompare(b,'ko'));
  let params=new URLSearchParams(location.hash.slice(1)),requested=params.get('apt')||'';
- if(requested)tradeMode='전체';
+ let reg=params.get('region')||'',m=params.get('trend');
+ tradeMode=Object.hasOwn(tradeModes,m)?tradeModes[m]:(requested||reg?'전체':'비교 가능');
  $('trades').innerHTML=`<div class="between headline"><h1>아파트 매매 실거래가</h1><button class="status" data-deal-info="yes">${ico('info')} 비교 기준</button></div>
  <div class="panel tradeBox"><div class="tradeSearch"><select id="tradeRegion" aria-label="시도 선택"><option value="">전국</option>${r.map(n=>'<option>'+esc(n)+'</option>').join('')}</select><label class="search">${ico('search')}<input id="tradeQ" aria-label="아파트·지역 검색" type="search" placeholder="단지명, 동, 시군구 검색" autocomplete="off"></label>
  <a class="btn webLook" rel="noopener noreferrer" target="_blank" href="https://apt.peoplentools.com/tool/search" id="externalDeals">전국 실거래 검색 ${ico('external')}</a></div>
@@ -312,7 +318,7 @@ function renderTradePage(){
  <div class="trHead trLine"><span>단지 · 소재지</span><span>계약일</span><span>전용면적 · 층</span><span>매매가</span><span>이전 거래와 비교</span></div>
  <div id="results"></div><div id="more"></div></div>
  <p class="srcnote">국토교통부 공개자료를 재게시한 실거래나침반, 우리동네 실거래, CURRENT Q, 여기얼마 등에서 확인한 일부 계약입니다. 신고 지연과 해제에 따라 달라질 수 있습니다. <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer">국토부 실거래가 공개시스템</a></p>`;
- $('tradeQ').value=requested;$('tradeQ').oninput=$('tradeRegion').onchange=()=>{showN=30;tradeMode='전체';setHash('#trades&apt='+encodeURIComponent($('tradeQ').value.trim()));drawTrades()};drawTrades()
+ $('tradeRegion').value=r.includes(reg)?reg:'';$('tradeQ').value=requested;$('tradeQ').oninput=$('tradeRegion').onchange=()=>{showN=30;tradeMode='전체';setHash(tradeHash());drawTrades()};drawTrades()
 }
 function drawTrades(){
  if(!$('tradeQ'))return;
@@ -321,14 +327,14 @@ function drawTrades(){
  let filters={'전체':x=>true,'비교 가능':x=>!!x.low||!!x.isRecord,'신고가':x=>x.isRecord,'상승':x=>x.trend==='상승'||x.isRecord,'하락':x=>x.trend==='하락','보합':x=>x.trend==='보합'};
  $('tradechips').innerHTML=Object.entries(filters).map(([label,fn])=>`<button class="${tradeMode===label?'active':''}" aria-pressed="${tradeMode===label}" data-tr-filter="${label}">${label} ${fmt(list.filter(fn).length)}</button>`).join('');
  let selected=list.filter(filters[tradeMode]);$('externalDeals').href='https://apt.peoplentools.com/tool/search'+(q?'?q='+encodeURIComponent(q):'');
- $('tradeCount').textContent='수록 '+fmt(tradeList.length)+'건 중 '+fmt(selected.length)+'건 · '+(stored.dealsAt?'최근 점검 '+formatTime(stored.dealsAt):'2026.12.16 수록')+' · 같은 단지와 전용면적의 직전 수록일 기준입니다. 신고가는 역대 최고가를 확인한 경우만 표시합니다.';
+ $('tradeCount').textContent='수록 '+fmt(tradeList.length)+'건 중 '+fmt(selected.length)+'건 · '+(stored.dealsAt?'최근 점검 '+formatTime(stored.dealsAt):'2026.12.16 수록')+' · 단지와 전용면적이 같은 이전 거래와 비교합니다. 신고가는 확인된 역대 최고가를 넘은 경우입니다.';
  $('results').innerHTML=selected.slice(0,showN).map(x=>`<button class="trLine" data-tr-id="${x.id}"><span class="apt"><strong>${esc(x.name)}</strong><small>${esc(x.loc)}</small></span><span class="tdt">${date(x.date)}</span><span class="tsize">${x.size}㎡ · ${x.floor}층</span><span class="tprice">${won(x.price)}</span><span class="tdiff">${changeTag(x)}<small>${vs(x)}</small></span></button>`).join('')||'<div class="blank"><h3>해당 조건의 수록 거래가 없습니다.</h3><p>검색 조건을 바꾸거나 전국 실거래 검색에서 확인하세요.</p><button class="btn" data-tr-reset="1">조건 초기화</button></div>';
  $('more').innerHTML=selected.length>showN?`<button class="btn" data-tr-more="1">거래 더 보기 (${fmt(showN)} / ${fmt(selected.length)})</button>`:''
 }
 function showTrade(x){
  let prior=tradeList.filter(t=>aptKey(t)===aptKey(x)&&t.date<x.date).slice(0,10);
- let peak=x.peak?`이전 최고가 ${won(x.peak)} (${date(x.highDate)})<br>${x.isRecord?'이전 최고가 경신 · ':''}${diffWon(x.price,x.peak)}`:x.pastPeak?`이전 수록 최고가 ${won(x.pastPeak)} · ${diffWon(x.price,x.pastPeak)}<br>역대 신고가 여부는 확인되지 않았습니다.`:'역대 최고가를 확인할 자료가 부족합니다.';
- modal(x.name,`<p>${esc(x.area)} · 전용 ${x.size}㎡ · ${x.floor}층</p><div class="unitline"><h2>${won(x.price)}</h2>${changeTag(x)}</div><p>${korean(x.date)} 계약</p><h3>${x.exact?'직전 거래':'직전 수록일'} 대비</h3><p>${x.low?date(x.earlier)+' · '+priceRange(x)+(x.high===x.low?'<br>'+vs(x):'<br>같은 날 여러 건이 있어 가격 범위로 비교했습니다.'):'이전 거래를 확인할 수 없어 상승·하락을 판단하지 않았습니다.'}</p><h3>신고가 여부</h3><p>${peak}</p>
+ let peak=x.peak?`이전 최고가 ${won(x.peak)} (${date(x.highDate)})<br>${x.isRecord?'이전 최고가 대비 ':''}${diffWon(x.price,x.peak)}`:x.pastPeak?`이전 수록 최고가 ${won(x.pastPeak)} · ${diffWon(x.price,x.pastPeak)}<br>역대 신고가 여부는 확인되지 않았습니다.`:'역대 최고가를 확인할 자료가 부족합니다.';
+ modal(x.name,`<p>${esc(x.area)} · 전용 ${x.size}㎡ · ${x.floor}층</p><div class="unitline"><h2>${won(x.price)}</h2>${changeTag(x)}</div><p>${korean(x.date)} 계약</p><h3>${x.exact||!x.low?'직전 거래':'직전 수록일'} 대비</h3><p>${x.low?date(x.earlier)+' · '+priceRange(x)+(x.high===x.low?'<br>'+vs(x):'<br>같은 날 여러 건이 있어 가격 범위로 비교했습니다.'):'직전 매매가를 확인할 수 없어 직전 거래 대비 등락률은 표시하지 않습니다.'}</p><h3>신고가 여부</h3><p>${peak}</p>
  ${prior.length?'<h3>동일 면적 이전 수록 거래</h3><table><thead><tr><th>계약일</th><th>층</th><th>금액</th></tr></thead><tbody>'+prior.map(t=>'<tr><td>'+date(t.date)+'</td><td>'+t.floor+'층</td><td>'+won(t.price)+'</td></tr>').join('')+'</tbody></table>':''}
  <p class="srcnote">동·층·향과 내부 상태, 계약조건에 따라 가격이 달라질 수 있습니다. 신고가 여부는 해당 계약 시점 기준입니다.</p>
  <p><a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">거래 출처</a>　<a href="https://apt.peoplentools.com/tool/search?q=${encodeURIComponent(x.name)}" rel="noopener noreferrer" target="_blank">이 단지 다른 거래</a></p>
@@ -337,12 +343,12 @@ function showTrade(x){
 document.addEventListener('click',async ev=>{
  let node=ev.target.closest('[data-tr-filter],[data-tr-more],[data-tr-id],[data-deal-info],[data-tr-copy],[data-tr-reset]');if(!node)return;
  let a=node.dataset;
- if(a.trFilter){tradeMode=a.trFilter;showN=30;drawTrades()}
+ if(a.trFilter){tradeMode=a.trFilter;showN=30;setHash(tradeHash());drawTrades()}
  if(a.trMore){showN+=30;drawTrades()}
- if(a.trReset){$('tradeQ').value='';$('tradeRegion').value='';tradeMode='전체';showN=30;setHash('#trades');drawTrades()}
+ if(a.trReset){$('tradeQ').value='';$('tradeRegion').value='';tradeMode='전체';showN=30;setHash(tradeHash());drawTrades()}
  if(a.trId!=null)showTrade(tradeList[+a.trId]);
- if(a.dealInfo)modal('실거래가 비교 기준','<h3>비교 범위</h3><p>국토부 공개자료를 바탕으로 선정한 거래 사례입니다. 비교 가능 탭은 동일한 법정동·단지명·표시 전용면적에서 앞선 거래나 이전 최고가를 확인한 건만 모았습니다. 전체 탭에는 비교 자료가 없는 거래도 나옵니다.</p><h3>신고가와 상승의 차이</h3><p>계약일 이전의 역대 최고가를 확인했고 그 가격을 넘어선 거래에만 신고가를 표시합니다. 직전 거래보다 비싸더라도 과거 최고가보다 낮을 수 있습니다. 신고가는 상승에도 포함됩니다.</p><h3>상승·하락</h3><p>직전 수록일에 거래가 여러 건이면 최고액보다 높을 때 상승, 최저액보다 낮을 때 하락으로 표시합니다. 중간 거래가 누락되거나 늦게 신고되면 실제 직전 거래와 다를 수 있습니다.</p>');
- if(a.trCopy!=null){let x=tradeList[+a.trCopy],v=`${x.area} ${x.name} ${x.size}㎡ ${x.floor}층\n${date(x.date)} 계약 ${won(x.price)} · ${x.badge}\n${x.low?'직전 '+(x.exact?'거래':'수록일')+' '+date(x.earlier)+' 대비 '+vs(x):x.isRecord?vs(x):'비교 자료 없음'}\n${x.url}`;try{await navigator.clipboard.writeText(v);notify('거래 요약을 복사했습니다.')}catch{$('modBody').innerHTML='<textarea rows="6" readonly>'+esc(v)+'</textarea>';el('textarea').select()}}
+ if(a.dealInfo)modal('실거래가 비교 기준','<h3>비교 범위</h3><p>국토부 공개자료를 바탕으로 선정한 거래 사례입니다. 비교 가능 탭은 동일한 법정동·단지명·표시 전용면적에서 앞선 거래나 이전 최고가를 확인한 건만 모았습니다. 전체 탭에는 비교 자료가 없는 거래도 나옵니다.</p><h3>신고가와 상승의 차이</h3><p>계약일 이전의 역대 최고가를 확인했고 그 가격을 넘어선 거래에만 신고가를 표시합니다. 직전 거래보다 비싸더라도 과거 최고가보다 낮을 수 있습니다. 신고가는 상승에도 포함됩니다. 직전 매매가를 확인하지 못한 신고가 거래에는 이전 최고가 대비 금액과 비율을 표시합니다.</p><h3>상승·하락</h3><p>직전 수록일에 거래가 여러 건이면 최고액보다 높을 때 상승, 최저액보다 낮을 때 하락으로 표시합니다. 중간 거래가 누락되거나 늦게 신고되면 실제 직전 거래와 다를 수 있습니다.</p>');
+ if(a.trCopy!=null){let x=tradeList[+a.trCopy],v=`${x.area} ${x.name} ${x.size}㎡ ${x.floor}층\n${date(x.date)} 계약 ${won(x.price)} · ${x.badge}\n${x.low?'직전 '+(x.exact?'거래':'수록일')+' '+date(x.earlier)+' 대비 '+vs(x):x.isRecord?vs(x):'비교 자료 없음'}\n${x.url}\nhttps://batsuperman92-creator.github.io/apt-dashboard/homeboard/#trades&trend=all&apt=${encodeURIComponent(x.name+' '+x.size)}`;try{await navigator.clipboard.writeText(v);notify('거래 요약을 복사했습니다.')}catch{$('modBody').innerHTML='<textarea rows="6" readonly>'+esc(v)+'</textarea>';el('textarea').select()}}
 });
 
 function historyTable(){
@@ -356,13 +362,13 @@ download(new Blob(['\uFEFF'+all.map(a=>a.map(s=>'"'+String(s).replaceAll('"','""
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
 function install(){
 let installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-modal('앱 설치',`${installed?'<p>현재 설치한 앱에서 보고 있습니다.</p>':''}${localFile?'<p>현재 내려받은 파일을 열었습니다. 이 파일은 인터넷 없이 쓸 수 있습니다. Windows에서 앱으로 설치하려면 설치용 폴더의 run.cmd를 실행한 뒤 열린 브라우저에서 앱 설치를 눌러 주세요.</p>':`${promptToInstall?'<button data-act="pwa" class="btn primary">'+ico('download')+' 이 기기에 설치</button>':''}
+modal('앱 설치',`${installed?'<p>현재 설치한 앱에서 보고 있습니다.</p>':''}${localFile?'<p>현재 내려받은 파일을 열었습니다. 이 파일은 인터넷 없이 쓸 수 있습니다. 온라인에서는 공개된 최신 자료를 확인합니다. 앱으로 설치하려면 공개 전광판을 열어 ‘앱 설치’를 누르세요.</p><a target="_blank" rel="noopener noreferrer" href="https://batsuperman92-creator.github.io/apt-dashboard/homeboard/" class="btn primary">공개 전광판 열기</a>':`${promptToInstall?'<button data-act="pwa" class="btn primary">'+ico('download')+' 이 기기에 설치</button>':''}
 <h3>PC · Chrome 또는 Edge</h3><p>주소 표시줄의 설치 아이콘이나 브라우저 메뉴에서 ‘앱으로 설치’를 선택하세요. 이미 설치했다면 앱 목록에서 열 수 있습니다.</p>${!local?`<h3>안드로이드</h3><p>Chrome 메뉴에서 ‘홈 화면에 추가’를 누른 뒤 설치를 선택하세요.</p><h3>아이폰 · 아이패드</h3><p>Safari에서 이 페이지를 열고 공유 메뉴의 ‘홈 화면에 추가’를 선택하세요.</p>`:''}`}
 <h3>오프라인 사용</h3><p>${localFile?'파일을 보관하면 언제든 다시 열 수 있습니다.':'처음 연결한 뒤 저장된 화면과 지표를 볼 수 있습니다. 새 자료 확인에는 '+(local?'로컬 서버와 인터넷이':'인터넷이')+' 필요합니다.'}</p>`)}
 function sharedText(x){let d=delta(x);return [x.name+' '+num(x)+unit(x)+' ('+korean(last(x)[0])+')',comp(x)+' '+(d>0?'+':'')+fmt(d,digits(x))+dunit(x),x.impact,x.source+' '+x.url].join('\n')}
 function share(one){
-let x=by[current],url=local?'':new URL('./',location.href).href+(one?'#i='+current:view==='trades'?'#trades&apt='+encodeURIComponent($('tradeQ').value.trim()):view==='guide'?'#guide':filter!=='전체'?'#cat='+encodeURIComponent(filter):'');
-let body=one?sharedText(x):view==='trades'?'부동산 전광판 · 아파트 매매 실거래가 '+$('tradeQ').value.trim():['부동산 전광판',...featured.map(([id])=>{let y=by[id];return y.name+' '+num(y)+unit(y)+' ('+date(last(y)[0])+')'})].join('\n');
+let x=by[current],url=(local?'https://batsuperman92-creator.github.io/apt-dashboard/homeboard/':new URL('./',location.href).href)+(one?'#i='+current:view==='trades'?tradeHash():view==='guide'?'#guide':filter!=='전체'?'#cat='+encodeURIComponent(filter):'');
+let body=one?sharedText(x):view==='trades'?['부동산 전광판 · 아파트 매매 실거래가',$('tradeRegion').value,$('tradeQ').value.trim(),tradeMode].filter(Boolean).join(' · '):['부동산 전광판',...featured.map(([id])=>{let y=by[id];return y.name+' '+num(y)+unit(y)+' ('+date(last(y)[0])+')'})].join('\n');
 openShare={title:one?x.name:'부동산 전광판',text:body,...(url?{url}:{})};
 modal(one?'지표 공유':'전광판 공유',`<p>${url?'링크를 받은 사람은 로그인 없이 열 수 있습니다. 관심 목록과 대출 계산 입력값은 공유되지 않습니다.':'아래 요약을 복사하거나 전광판 파일을 저장해 전달하세요. 관심 목록과 대출 계산 입력값은 제외합니다.'}</p><textarea readonly id="shareText" aria-label="공유할 내용" rows="6">${esc(body+(url?'\n'+url:''))}</textarea>${url?'<button data-act="copylink" class="btn primary">'+ico('copy')+' 링크 복사</button>':''}<button data-act="copy" class="btn ${url?'':'primary'}">${ico('copy')} 요약 복사</button>${navigator.share?'<button data-act="send" class="btn">'+ico('share')+' 다른 앱으로 공유</button>':''}<button data-act="file" class="btn">${ico('download')} 전광판 HTML 저장</button>`)
 }
@@ -394,7 +400,7 @@ if(d.filter){filter=d.filter;filters();reloadResults();return}
 if(d.pick){pick(d.pick);return}
 if(d.period){period=+d.period;detail(false);return}
 switch(a){
-case 'home':case 'trades':case 'starred':case 'guide':sort=0;el('[data-act=sort]').innerHTML='지표명 '+ico('sort');navigate(a);setHash(a==='guide'?'#guide':a==='trades'?'#trades':'');break;
+case 'home':case 'trades':case 'starred':case 'guide':sort=0;el('[data-act=sort]').innerHTML='지표명 '+ico('sort');setHash(a==='guide'?'#guide':a==='trades'?'#trades':'');navigate(a);break;
 case 'sort':sort=sort===0?1:sort===1?-1:0;node.innerHTML='지표명 '+(sort?sort>0?'ㄱ순':'ㅎ순':ico('sort'));rows();break;
 case 'close':$('modal').close();break;
 case 'dismiss':$('mobile').close();break;
@@ -423,7 +429,7 @@ let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);
 restore();cards();readURL();stamp();
 if(!localFile){
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{report='이 브라우저에서는 오프라인 저장을 사용할 수 없습니다.'});
-update();
 }
+update();
 </script>
 </body></html>
