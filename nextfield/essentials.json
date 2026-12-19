@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ai01",
+    "title": "듀얼 브레인",
+    "author": "이선 몰릭",
+    "url": "https://m.yes24.com/goods/detail/142876017"
+  },
+  {
+    "id": "ai02",
+    "title": "모두의 데이터 분석 with 파이썬",
+    "author": "송석리·이현아",
+    "url": "https://www.yes24.com/product/goods/72227684"
+  },
+  {
+    "id": "ai03",
+    "title": "AI 프로덕트 매니지먼트",
+    "author": "김영욱",
+    "url": "https://m.yes24.com/goods/detail/195123725"
+  },
+  {
+    "id": "ai04",
+    "title": "혼자 공부하는 SQL",
+    "author": "우재남",
+    "url": "https://m.yes24.com/goods/detail/104661489"
+  },
+  {
+    "id": "ai05",
+    "title": "바로바로 바이브 코딩 with 커서 AI",
+    "author": "박현규",
+    "url": "https://m.yes24.com/goods/detail/183530330"
+  },
+  {
+    "id": "ai06",
+    "title": "데이터 시각화 교과서",
+    "author": "클라우스 윌케",
+    "url": "https://www.yes24.com/product/goods/87631760"
+  },
+  {
+    "id": "ai07",
+    "title": "AI 지도책",
+    "author": "케이트 크로퍼드",
+    "url": "https://www.yes24.com/product/goods/115782215"
+  },
+  {
+    "id": "ai08",
+    "title": "세상에서 가장 쉬운 통계학 입문",
+    "author": "고지마 히로유키",
+    "url": "https://www.yes24.com/Product/goods/3625262"
+  },
+  {
+    "id": "ai09",
+    "title": "한 걸음 앞선 개발자가 지금 꼭 알아야 할 클로드 코드",
+    "author": "조훈·정찬훈",
+    "url": "https://m.yes24.com/goods/detail/152379887"
+  },
+  {
+    "id": "ai10",
+    "title": "혼자 공부하는 파이썬",
+    "author": "윤인성",
+    "url": "https://m.yes24.com/goods/detail/109625396"
+  },
+  {
+    "id": "ai11",
+    "title": "대량살상 수학무기",
+    "author": "캐시 오닐",
+    "url": "https://www.yes24.com/Product/Goods/49866464"
+  },
+  {
+    "id": "ai12",
+    "title": "AI 엔지니어링",
+    "author": "칩 후옌",
+    "url": "https://www.yes24.com/product/goods/154925812"
+  },
+  {
+    "id": "ai13",
+    "title": "파이썬 라이브러리를 활용한 데이터 분석",
+    "author": "웨스 맥키니",
+    "url": "https://www.yes24.com/product/goods/118523424"
+  },
+  {
+    "id": "ai14",
+    "title": "LLM 엔지니어링",
+    "author": "폴 이우수틴·막심 라본",
+    "url": "https://m.yes24.com/goods/detail/145962625"
+  },
+  {
+    "id": "ai15",
+    "title": "혼자 공부하는 머신러닝+딥러닝",
+    "author": "박해선",
+    "url": "https://www.yes24.com/Product/Goods/143912145"
+  },
+  {
+    "id": "ai16",
+    "title": "AI와 1인 창업",
+    "author": "유훈식",
+    "url": "https://m.yes24.com/goods/detail/150315575"
+  },
+  {
+    "id": "ai17",
+    "title": "노트북LM 완전정복",
+    "author": "강신범",
+    "url": "https://m.yes24.com/goods/detail/192292511"
+  },
+  {
+    "id": "ai18",
+    "title": "생성형 AI를 위한 프롬프트 엔지니어링",
+    "author": "제임스 피닉스·마이크 테일러",
+    "url": "https://www.yes24.com/product/goods/147735087"
+  },
+  {
+    "id": "ai19",
+    "title": "나는 AI 에이전트 팀과 일한다",
+    "author": "박현아",
+    "url": "https://m.yes24.com/goods/detail/193592364"
+  },
+  {
+    "id": "ai20",
+    "title": "실무로 통하는 LLM 애플리케이션 설계",
+    "author": "수하스 파이",
+    "url": "https://www.yes24.com/product/goods/158678739"
+  },
+  {
+    "id": "re01",
+    "title": "도쿄를 바꾼 빌딩들",
+    "author": "박희윤",
+    "url": "https://www.yes24.com/product/goods/125384732"
+  },
+  {
+    "id": "re02",
+    "title": "집값의 법칙",
+    "author": "권혁진",
+    "url": "https://www.yes24.com/product/goods/195822242?ReviewYn=Y"
+  },
+  {
+    "id": "re03",
+    "title": "프롭테크 부동산 자산관리",
+    "author": "김태규",
+    "url": "https://m.yes24.com/goods/detail/202961065"
+  },
+  {
+    "id": "re04",
+    "title": "빅데이터 상권분석",
+    "author": "김영갑, 상권분석전략연구회",
+    "url": "https://www.yes24.com/product/goods/136373177"
+  },
+  {
+    "id": "re05",
+    "title": "서울 도시계획 이야기 1",
+    "author": "손정목",
+    "url": "https://www.yes24.com/product/goods/30424803"
+  },
+  {
+    "id": "re06",
+    "title": "미국 부동산 투자 바이블",
+    "author": "박성제, 임우영",
+    "url": "https://www.yes24.com/product/goods/110229644"
+  },
+  {
+    "id": "re07",
+    "title": "걷기 좋은 도시",
+    "author": "제프 스펙",
+    "url": "https://www.yes24.com/product/goods/139798896?ReviewYn=Y"
+  },
+  {
+    "id": "re08",
+    "title": "부동산 프롭테크",
+    "author": "문상덕",
+    "url": "https://www.yes24.com/product/goods/125019481"
+  },
+  {
+    "id": "re09",
+    "title": "지방 소멸",
+    "author": "마스다 히로야",
+    "url": "https://m.yes24.com/Goods/Detail/20094515"
+  },
+  {
+    "id": "re10",
+    "title": "부동산은 어떻게 여성의 일이 되었나",
+    "author": "최시현",
+    "url": "https://www.yes24.com/product/goods/103450987?ReviewYn=Y"
+  },
+  {
+    "id": "re11",
+    "title": "도시의 승리",
+    "author": "에드워드 글레이저",
+    "url": "https://www.yes24.com/product/goods/97014377"
+  },
+  {
+    "id": "re12",
+    "title": "강남의 탄생",
+    "author": "한종수, 강희용, 전병옥",
+    "url": "https://m.yes24.com/Goods/Detail/136302695"
+  },
+  {
+    "id": "re13",
+    "title": "미국 대도시의 죽음과 삶",
+    "author": "제인 제이콥스",
+    "url": "https://m.yes24.com/Goods/Detail/3772690"
+  },
+  {
+    "id": "re14",
+    "title": "공간의 미래",
+    "author": "유현준",
+    "url": "https://www.yes24.com/product/goods/99146953"
+  },
+  {
+    "id": "re15",
+    "title": "도시의 자격",
+    "author": "강명구",
+    "url": "https://m.yes24.com/goods/detail/101512363"
+  },
+  {
+    "id": "re16",
+    "title": "파이썬을 활용한 부동산 데이터 분석",
+    "author": "박준규",
+    "url": "https://m.yes24.com/goods/detail/73090891"
+  },
+  {
+    "id": "re17",
+    "title": "일본 부동산 투자 실무",
+    "author": "김형윤, 이인석, 김재은, 최성민, 조인정, 강성숙",
+    "url": "https://www.yes24.com/product/goods/186503336"
+  },
+  {
+    "id": "re18",
+    "title": "상업용 부동산 자산관리의 모든 것",
+    "author": "민성식",
+    "url": "https://www.yes24.com/product/goods/155060223"
+  },
+  {
+    "id": "re19",
+    "title": "프로젝트 파이낸스",
+    "author": "반기로",
+    "url": "https://www.yes24.com/product/goods/141508036"
+  },
+  {
+    "id": "re20",
+    "title": "글로벌 트랜드 스마트 프롭테크",
+    "author": "진하수",
+    "url": "https://m.yes24.com/Goods/Detail/126811604"
+  }
+]
