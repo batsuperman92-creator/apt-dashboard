@@ -26,5 +26,178 @@
     "re16",
     "re20"
   ],
-  "books": []
+  "books": [],
+  "insights": [
+    {
+      "id": "chicago-alert",
+      "date": "2026-12-20",
+      "tag": "프롭테크",
+      "title": "시카고에서 공개 자료가 유료 서비스가 되는 지점",
+      "fact": "시카고 시티스케이프는 유료 회원에게 용도지역 변경, 철거, 새 사업체 관련 알림을 제공합니다. 공개된 인허가 정보를 계속 살펴봐야 하는 사람이 고객이 됩니다.",
+      "meaning": "공개 데이터의 가치는 여러 출처를 모아 고객이 관심을 두는 장소의 변화만 선별할 때 커질 수 있습니다. 서울의 정비사업 공고를 다루는 소규모 서비스에도 시사점이 있습니다.",
+      "source": "Chicago Cityscape · 회원 안내",
+      "url": "https://www.chicagocityscape.com/createaccount.php?src=scavenger_sale",
+      "fields": [
+        0,
+        7,
+        8,
+        1,
+        4
+      ],
+      "book": "new-202612-ai01"
+    },
+    {
+      "id": "london-walk",
+      "date": "2026-12-19",
+      "tag": "도시 강연",
+      "title": "런던의 주거단지 두 곳이 강의실이 된 이유",
+      "fact": "런던 오픈시티는 골든레인과 바비컨을 약 2km 걸으며 비교하는 유료 건축 답사를 마련했습니다. 한 공간에서 공공주택과 도시설계의 역사를 함께 설명하는 형식입니다.",
+      "meaning": "강연자의 상품은 강의실에서 보내는 한 시간보다 장소와 이야기를 잇는 관점일 수 있습니다. 동선과 해설이 결합하면 현장 자체가 교재가 됩니다.",
+      "source": "오픈시티 · 프로그램 안내",
+      "url": "https://open-city.org.uk/events/barb-golden-lane-fp-35",
+      "fields": [
+        6,
+        9,
+        7
+      ],
+      "book": "new-202612-talk01"
+    },
+    {
+      "id": "japan-flood",
+      "date": "2026-11-25",
+      "tag": "해외 부동산",
+      "title": "일본의 집값 지도에 빗물 침수 위험이 더해졌다",
+      "fact": "일본 국토교통성은 빗물이 제때 빠지지 않을 때의 예상 침수 구역을 부동산 정보 라이브러리에서 볼 수 있도록 했습니다. 같은 자료를 외부 서비스에 연결하는 API도 제공합니다.",
+      "meaning": "가격과 도시계획에 재해 위험을 겹치면 같은 가격대의 집도 다르게 해석할 수 있습니다. 예상 침수 깊이와 실제 침수 이력은 구별해야 하는 정보입니다.",
+      "source": "일본 국토교통성 · 발표",
+      "url": "https://www.mlit.go.jp/report/press/tochi_fudousan_kensetsugyo17_hh_000001_00092.html",
+      "fields": [
+        5,
+        3,
+        1,
+        2,
+        0
+      ],
+      "book": "re17"
+    },
+    {
+      "id": "seoul-crowd",
+      "date": "2026-10-22",
+      "tag": "서울 데이터",
+      "title": "도시의 혼잡을 읽는 세 가지 눈",
+      "fact": "서울시는 핼러윈을 앞두고 통신 기지국 신호에 기반한 도시데이터와 인파 감지 CCTV, 드론을 함께 활용하는 계획을 발표했습니다.",
+      "meaning": "지역 전체가 얼마나 붐비는지와 골목 한 지점의 병목은 관찰 범위가 다릅니다. 입지 분석에서도 유동인구 한 숫자가 실제 점포 앞의 통행량을 대변하지는 않습니다.",
+      "source": "서울시 · 인파 관리 계획",
+      "url": "https://mediahub.seoul.go.kr/archives/2019819",
+      "fields": [
+        1,
+        3,
+        4,
+        9
+      ],
+      "book": "new-202612-data"
+    },
+    {
+      "id": "us-zillow",
+      "date": "2026-10-19",
+      "tag": "프롭테크",
+      "title": "집 찾기에서 방문 요청까지, AI 검색은 어디로 이어질까",
+      "fact": "미국 질로는 클로드 안에서 조건에 맞는 매물과 지도를 확인하고 집을 보러 갈 일정을 요청하거나 중개사와 연결할 수 있는 서비스를 발표했습니다.",
+      "meaning": "검색 결과를 본 사람이 다음 결정을 내리기까지의 과정이 제품의 일부입니다. 유용성은 대화 수 외에 적합한 상담이나 방문으로 얼마나 이어지는지로도 볼 수 있습니다.",
+      "source": "Zillow · 서비스 발표",
+      "url": "https://investors.zillowgroup.com/news-and-events/news/news-details/2026/Zillow-brings-specialized-housing-intelligence-to-Claude-with-a-path-to-tours-agents-and-financing/default.aspx",
+      "fields": [
+        0,
+        4,
+        5
+      ],
+      "book": "ai03"
+    },
+    {
+      "id": "pl-ai",
+      "date": "2026-03-31",
+      "tag": "AI와 도시",
+      "title": "AI 보행자의 설명을 어디까지 믿을 수 있을까",
+      "fact": "일본 PLATEAU는 구마모토와 도요하시의 3차원 도시에서 가상 보행자의 행동 이유를 물을 수 있게 했습니다. 두 시의 실무자 11명 중 10명은 새 통찰이나 의외성을 높게 평가했지만 결과의 납득도에 높은 점수를 준 사람은 4명이었습니다.",
+      "meaning": "흥미로운 가설을 제시하는 힘과 현실의 보행을 잘 재현하는 능력은 별개입니다. 소규모 참여자의 평가로 예측 정확도를 판단하기도 어렵습니다.",
+      "source": "일본 국토교통성 · PLATEAU 실증",
+      "url": "https://www.mlit.go.jp/plateau/use-case/uc25-05/",
+      "fields": [
+        4,
+        0,
+        3,
+        5,
+        9
+      ],
+      "book": "new-202612-ai03"
+    },
+    {
+      "id": "yt-dub",
+      "date": "2026-02-04",
+      "tag": "콘텐츠",
+      "title": "서울의 도시 이야기가 다른 언어로 전해질 때",
+      "fact": "유튜브는 자동 더빙 지원 범위를 27개 언어로 확대했다고 발표했습니다. 원본 언어에 따라 가능한 더빙 언어가 다릅니다.",
+      "meaning": "도시 해설에는 번역만으로 전달되지 않는 용어가 많습니다. 가령 ‘전세’는 계약 구조를 추가로 설명해야 해외 시청자가 가격 맥락을 이해할 수 있습니다.",
+      "source": "YouTube · 기능 소개",
+      "url": "https://blog.youtube/news-and-events/youtube-auto-dubbing-expressive-speech/",
+      "fields": [
+        9,
+        6,
+        4,
+        5
+      ],
+      "book": "new-202612-video02"
+    },
+    {
+      "id": "seoul-hub",
+      "date": "2026-01-13",
+      "tag": "서울 데이터",
+      "title": "소득과 소비, 가게 분포를 함께 보면 무엇이 달라질까",
+      "fact": "서울시가 서울데이터허브 경제관에 행정동별 사업체 분포와 업종 밀집도, 거주자 평균소득과 소비 규모를 볼 수 있는 서비스를 열었습니다.",
+      "meaning": "거주자의 구매력과 해당 동네에서 발생하는 소비는 다릅니다. 주거지와 업무지의 차이를 해석하려면 지표가 누구를 어디에서 집계했는지 먼저 알아야 합니다.",
+      "source": "서울시 · 경제관 소개",
+      "url": "https://mediahub.seoul.go.kr/archives/2016765",
+      "fields": [
+        2,
+        1,
+        3,
+        7
+      ],
+      "book": "new-202612-data"
+    },
+    {
+      "id": "seoul-flow",
+      "date": "2025-12-15",
+      "tag": "서울 데이터",
+      "title": "지하철역보다 작은 단위에서 본 수도권 이동",
+      "fact": "서울시는 수도권을 가로세로 250m인 격자 4만1023개로 나누고 20분 간격으로 이동량을 집계한 분석을 소개했습니다.",
+      "meaning": "같은 행정동에서도 역 앞과 주택가의 이동 패턴은 다를 수 있습니다. 집에서 역까지의 접근성과 열차를 탄 시간은 서로 다른 도시 문제입니다.",
+      "source": "서울시 · 수도권 생활이동 분석",
+      "url": "https://mediahub.seoul.go.kr/archives/2016503",
+      "fields": [
+        3,
+        1,
+        9,
+        6
+      ],
+      "book": "ai06"
+    },
+    {
+      "id": "local-london",
+      "date": "2025-09-20",
+      "tag": "독립 사업",
+      "title": "런던 한 도시를 취재하는 매체가 구독자를 모은 방식",
+      "fact": "런던 센트릭 창업자 짐 워터슨은 창간 1년을 돌아보며 투자자나 광고주 없이 유료 독자들의 지원으로 지역 탐사보도를 이어 왔다고 밝혔습니다.",
+      "meaning": "일상적으로 접하는 동네의 건물과 공공서비스를 깊게 설명하는 보도에 독자가 직접 비용을 낸 사례입니다. 창업자의 회고만으로 장기 수익성까지 알 수는 없습니다.",
+      "source": "London Centric · 창간 1년 회고",
+      "url": "https://www.londoncentric.media/p/london-news-london-centric-best-investigative-reporting-2025",
+      "fields": [
+        7,
+        8,
+        6,
+        9
+      ],
+      "book": "new-202612-work01"
+    }
+  ]
 }

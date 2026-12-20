@@ -9,7 +9,7 @@
   "theme_color": "#2459df",
   "display": "standalone",
   "orientation": "any",
-  "description": "AI와 부동산을 연결하는 독립 준비 과제와 필독서",
+  "description": "도시와 부동산을 중심으로 한 3년 역량 지도, 커리어와 지식 서재",
   "icons": [
     {
       "src": "./icon192.png",
@@ -30,12 +30,16 @@
   ],
   "shortcuts": [
     {
-      "name": "필독 서재",
-      "url": "./#books"
+      "name": "새 지식과 사례",
+      "url": "./#news"
     },
     {
-      "name": "로드맵",
+      "name": "커리어 설계",
       "url": "./#road"
+    },
+    {
+      "name": "필독 서재",
+      "url": "./#books"
     }
   ]
 }
