@@ -13,7 +13,7 @@ const chips=(list)=>`<div class="kpis">${list.map(([t,v,n])=>`<div><span>${t}</s
 const hint=t=>`<p class="hint">${icon('info')}<span>${t}</span></p>`
 const links=list=>`<div class="links">${list.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name||x.title)}</a>`).join('')}</div>`
 const empty=t=>`<div class="empty">${t}</div>`
-const count=n=>`<span class="count">${n}</span>`
+const count=n=>`<span class="count">${fmt(n)}</span>`
 const color=v=>v<0?'blue':v>0?'red':''
 const entry=(x,l)=>[x,l||x]
 const search=(key,txt)=>`<label class="search">${icon('search')}<input type="search" data-key="${key}" aria-label="${txt}" value="${esc(S[key])}" placeholder="${txt}"></label>`
@@ -24,7 +24,7 @@ const areaOpts=[['all','대표 면적'],['59','59㎡대'],['84','84㎡대'],['sm
 function filters(isList=false){
  return `<div class="controls">
  <div class="years">${icon('calendar')}${isList&&S.period==='first'?'<b>첫 관측</b>':sel('a',periods(2006,S.b-1),'시작 연도')}<span>–</span>${sel('b',periods(isList&&S.period==='first'?2007:S.a+1,2026),'종료 연도')}</div>
- ${sel('region',regions,'권역') }${sel('area',areaOpts,'전용면적')}${sel('era',ageOptions,'준공 시기')}${sel('scale',[1000,1500,2000,3000,5000].map(x=>[x,fmt(x)+'세대 이상']),'최소 세대수')}${sel('min',[1,3,5,10,20].map(x=>[x,'연 '+x+'건 이상']),'최소 거래 건수')}
+ ${sel('region',regions,'권역') }${sel('area',areaOpts,'전용면적')}${sel('era',ageOptions,'준공 시기')}${sel('scale',scaleChoices,'단지 규모')}${sel('min',[1,3,5,10,20].map(x=>[x,'연 '+x+'건 이상']),'최소 거래 건수')}
  ${btn('reset','',icon('reset')+'초기화','ghost')}</div>${S.b===2026?hint('2026년은 12월 18일까지 확인된 잠정치입니다. 신고 지연과 해제 등으로 바뀔 수 있습니다.'):''}`
 }
 function scaleColor(v,lo,hi){
@@ -46,7 +46,7 @@ function geography(gs,k){
 function mapView(){
  let rows=compareData(true),ok=rows.filter(x=>x.a),k=S.metric,gs=sorted(group(rows,c=>c.gu,guList).filter(g=>g.all),k,S.dir),vmax=Math.max(1,...gs.map(d=>Math.abs(d[k]||0)))
  const med=median(ok.map(t=>t[k])),gsValid=gs.filter(g=>g.n)
- return head('서울 대단지 가격 지도',`${S.a}년부터 ${S.b}년까지 같은 전용면적대의 실거래가를 비교합니다.`,dl('gu'))+filters()+`
+ return head('서울 대단지 가격 지도',`${scaleLabel()} 단지의 ${S.a}년과 ${S.b}년 실거래가를 같은 전용면적대에서 비교합니다.`,dl('gu'))+filters()+`
  <div class="pair">
  <section class="panel mapPanel">
  <div class="sectionHead"><h2>자치구별 ${k==='cagr'?'연평균 상승률':k==='draw'?'고점 대비 변동률':labels[k]}</h2>${seg('metric',[['pct','상승률'],['delta','상승액'],['cagr','연평균'],['draw','고점 대비']])}</div>
@@ -57,8 +57,8 @@ function mapView(){
  <div class="rankrow tablehead"><span>순위</span><span>자치구</span><span>단지 수</span><span></span><span>${labels[k]}</span></div>
  <div class="ranks">${gs.map((g,i)=>btn('gu',g.name,`<span class="rankno">${g.n?i+1:'–'}</span><b>${g.name}</b><span>${g.n}</span><div class="track"><div class="${g[k]<0?'negative':''}" style="width:${100*Math.abs(g[k]||0)/vmax}%"></div></div><strong class="${color(g[k])}">${val(k,g[k])}</strong>`,'rankrow')).join('')||empty('해당하는 단지가 없습니다.')}</div>
  <div class="rankfoot">지도나 순위에서 구를 선택하면 단지별 가격을 볼 수 있습니다.</div></section></div>
- ${hint(`명부 ${C.length}곳 가운데 선택 조건에 맞는 ${rows.length}곳 중 ${ok.length}곳을 비교했습니다. 구별 수치는 단지별 ${k==='cagr'?'연평균 상승률':k==='draw'?'고점 대비 변동률':labels[k]}의 중앙값입니다. ${S.area==='all'?'단지마다 거래가 가장 많은 비교 가능 면적을 골랐습니다.':''} ${S.metric==='draw'?'고점은 거래 기준을 충족한 연간 중위가격 중 최댓값입니다.':''}`)}
- ${matrix(rows)}<div class="pair lower"><section class="panel"><div class="sectionHead"><h2>준공 시기별 ${labels[k]}</h2><small>${S.a}–${S.b}년</small></div>
+ ${hint(`전체 명부 ${fmt(C.length)}곳 · 조건에 맞는 단지 ${fmt(rows.length)}곳 · 양 끝 연도 비교 가능 ${fmt(ok.length)}곳. 구별 수치는 단지별 ${k==='cagr'?'연평균 상승률':k==='draw'?'고점 대비 변동률':labels[k]}의 중앙값입니다. ${S.area==='all'?'단지마다 거래가 가장 많은 비교 가능 면적을 골랐습니다.':''} ${S.metric==='draw'?'고점은 거래 기준을 충족한 연간 중위가격 중 최댓값입니다.':''}`)}
+ ${sizePanel()}${matrix(rows)}<div class="pair lower"><section class="panel"><div class="sectionHead"><h2>준공 시기별 ${labels[k]}</h2><small>${S.a}–${S.b}년</small></div>
  ${basicTable(['준공 시기','비교 단지',labels[k],k==='delta'?'상승률':'상승액'],group(rows,c=>era(c.year),eras).map(g=>[btn('cohort',g.name,g.name,'text'),g.n+'곳',val(k,g[k]),k==='delta'?pct(g.pct):won(g.delta,true)]))}</section>
  <section class="panel"><div class="sectionHead"><h2>서울 아파트 시장의 흐름</h2>${btn('nav','history','연대기 보기','text')}</div>
  <p class="minor">KB 매매가격지수 · 연평균 · 2026년 1월 = 100</p>
@@ -89,3 +89,18 @@ function chart(series,o={}){
  ${series.map(pathFor).join('')}${yearPoints}</svg></div>${series.length>1?`<div class="keys">${series.map(([s],i)=>`<span><i style="background:${palette[i]}"></i>${esc(s)}</span>`).join('')}</div>`:''}`
 }
 
+
+function bySize(){
+ const base=C.filter(c=>eligible(c,500)).map(c=>metrics(c)||{c})
+ return [500,0,1000].map(s=>{
+  const all=base.filter(r=>fits(r.c,s)), ok=all.filter(r=>r.a)
+  const middle=k=>median(ok.map(r=>r[k]))
+  return {scale:s,label:scaleLabel(s),all:all.length,n:ok.length,pct:middle('pct'),delta:middle('delta'),cagr:middle('cagr'),draw:middle('draw')}
+ })
+}
+function sizePanel(){
+ return `<section class="panel sizepanel"><div class="sectionHead"><h2>단지 규모별 비교</h2>${btn('csv','size',icon('download')+'규모별 CSV','btn export')}</div>
+ <p class="minor">${S.region==='all'?'서울 전역':S.region} · ${S.a}~${S.b}년 · 규모를 제외한 나머지 조건을 똑같이 적용했습니다.</p>
+ ${basicTable(['단지 규모','비교 가능 / 대상','상승률','상승액','연평균 상승률','고점 대비'],bySize().map(g=>[btn('set','scale|'+g.scale,g.label,'text'+(S.scale===g.scale?' size-on':'')),fmt(g.n)+' / '+fmt(g.all)+'곳',pct(g.pct),won(g.delta,true),pct(g.cagr),pct(g.draw)]))}
+ ${hint('500세대 이상은 두 규모를 합친 전체입니다. 규모를 누르면 지도와 순위가 바뀝니다. 구별·준공 시기별 구성 차이도 가격에 영향을 줍니다.')}</section>`
+}

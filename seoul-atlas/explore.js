@@ -8,14 +8,14 @@ function listView(){
  const keys=['last','pct','delta','cagr','draw','vol','year','households']
  const tr=rows.slice(0,S.limit).map((r,i)=>{
   let c=r.c
-  let no=c.sale==='임대'?'임대 전용':!Object.keys(c.s).length?'매매 미관측':c.year>S.b?'준공 전':S.period==='fixed'&&c.year>S.a?'비교 중 준공':'조건 미충족'
-  return `<tr><td>${pinButton(c)}</td><td>${btn('detail',c.id,esc(c.name),'name')}<small>${c.gu} ${c.dong} · ${c.sale}</small></td>
+  let no=c.sale==='사택 및 관사 등'?'사택·관사':c.sale==='임대'?'임대 전용':!Object.keys(c.s).length?'매매 미관측':c.year>S.b?'준공 전':S.period==='fixed'&&c.year>S.a?'비교 중 준공':'조건 미충족'
+  return `<tr><td>${pinButton(c)}</td><td>${btn('detail',c.id,esc(c.name),'name')}<small>${c.gu} ${c.dong} · ${num(c.households)}세대 · ${esc(c.sale)}</small></td>
  <td>${r.a?r.size+'㎡대':'–'}</td><td>${r.a?won(r.start)+'<small>'+r.a+'년 · '+r.n1+'건</small>':no}</td>
  ${keys.map(k=>`<td class="${['pct','delta','cagr','draw'].includes(k)?color(r[k]):''}">${val(k,r[k])}${k==='last'&&r.a?'<small>'+S.b+'년 · '+r.n2+'건</small>':''}</td>`).join('')}</tr>`
  }).join('')
  return head('단지 탐색','단지명을 누르면 전용면적대별 매매 기록과 연간 가격 범위를 볼 수 있습니다.',dl('complex'))+filters(true)+`
  <section class="panel listing">
- <div class="row wrap">${search('query','단지명 · 법정동 검색')}${sel('gu',[['all','모든 자치구'],...options],'자치구')}${sel('type',[['all','분양 유형 전체'],'분양','혼합','임대'],'분양 유형')}
+ <div class="row wrap">${search('query','단지명 · 법정동 검색')}${sel('gu',[['all','모든 자치구'],...options],'자치구')}${sel('type',[['all','분양 유형 전체'],'분양','혼합','임대',...new Set(C.map(c=>c.sale).filter(v=>!['분양','혼합','임대'].includes(v)))],'분양 유형')}
  ${seg('period',[['fixed','기간 고정'],['first','첫 거래부터']])}
  <label class="check"><input type="checkbox" data-key="only" ${S.only?'checked':''}>비교 가능만</label>
  </div>
@@ -39,8 +39,8 @@ function pinCompare(){
 function exceptionsView(){
  if(!X.length)return ''
  const set=X.filter(c=>(S.gu==='all'||c.gu===S.gu)&&match(c,S.query))
- return `<details class="panel" ${S.query&&set.length?'open':''}><summary>별도 참고 · 명부 밖 신축과 분리 관리 사례 ${set.length}곳</summary><p class="body">관리코드별 1천세대에 미달하거나 명부에 새로 들어오지 않은 사례입니다. 본 순위에는 합산하지 않았습니다. 자치구와 검색어만 적용합니다.</p>
- ${set.map(x=>`<details ${set.length===1?'open':''}><summary>${esc(x.name)} · ${x.gu}</summary><article><h3>${esc(x.name)} · ${num(x.households)}세대</h3><p>${x.gu} ${x.dong} · ${esc(x.kind)} · ${esc(x.note)}</p>${typeof x.source==='string'&&x.source.startsWith('http')?links([{name:'확인 자료',url:x.source},...(x.press?[{name:'입주 현장 보도',url:x.press}]:[])]):''}${Object.keys(x.s||{}).length?seriesTable(x.s,most(x.s)):''}</article></details>`).join('')}</details>`
+ return `<details class="panel" ${S.query&&set.length?'open':''}><summary>별도 참고 · 신축과 분리 관리 사례 ${set.length}곳</summary><p class="body">분리 관리 단지는 관리코드별로 500세대 이상인 부분만 본 통계에 넣었습니다. 합산 규모는 참고용이며 순위에 중복 집계하지 않습니다. 자치구와 검색어만 적용합니다.</p>
+ ${set.map(x=>`<details ${set.length===1?'open':''}><summary>${esc(x.name)} · ${x.gu}</summary><article><h3>${esc(x.name)} · ${num(x.households)}세대</h3><p>${x.gu} ${x.dong} · ${esc(x.kind)} · ${esc(x.note)}${x.included?.length?' 본 통계에 포함된 관리단지 '+x.included.map(t=>esc(t)).join(', ')+'.':''}</p>${typeof x.source==='string'&&x.source.startsWith('http')?links([{name:'확인 자료',url:x.source},...(x.press?[{name:'입주 현장 보도',url:x.press}]:[])]):''}</article></details>`).join('')}</details>`
 }
 function openDialog(body){
  $('#detail').innerHTML=`<div class="dialogtop">${btn('close','',icon('close')+'<span class="sr">닫기</span>','ghost')}</div>`+body

@@ -1,5 +1,11 @@
 const pages={map:mapView,list:listView,history:historyView,rebuild:rebuildView,future:futureView,about:aboutView}
 function render(top=false){
+ if(typeof location.search==='string'){
+  const pref=new URLSearchParams(location.search)
+  if(S.scale===500)pref.delete('scale');else pref.set('scale',S.scale)
+  const next=pref.toString()?'?'+pref.toString():''
+  if(next!==location.search){try{history.replaceState(null,'',location.pathname+next+location.hash)}catch{}}
+ }
  $('#tip').style.display='none'
  $('nav').innerHTML=Object.entries(tabs).map(([k,n])=>btn('nav',k,n,S.tab===k?'current':'')).join('')
  $('.guide').classList.toggle('current',S.tab==='about')
@@ -16,6 +22,8 @@ function go(tab){
  render(true)
 }
 function restore(){S.tab=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'map';if(dlg.open)dlg.close();render(true)}
+const querySize=new URLSearchParams(location.search||'').get('scale')
+if(querySize!==null&&scaleChoices.some(([v])=>String(v)===querySize))S.scale=Number(querySize)
 window.addEventListener('popstate',restore)
 function toast(message){$('#toast').innerText=message;$('#toast').classList.add('show');clearTimeout(toast.timeout);toast.timeout=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
 function change(k,v){
@@ -28,6 +36,7 @@ function change(k,v){
   S.until=Math.max(S.until,S.from+S.span-1)
  }
  if(k==='region')S.gu='all'
+ if(k==='scale'){S.fa=null;S.fId=null}
  if(k==='fgu'||k==='fId')S.fa=null
  if(k==='fgu')S.fId=null
  if(k==='sort')S.order=-1
@@ -35,16 +44,20 @@ function change(k,v){
  if(S.b<=S.a)S.a=S.b-1
  S.limit=40
  render()
- if(k==='hy')document.getElementById('yeardetail').scrollIntoView({block:'start'})
+ if(k==='scale'&&S.tab==='map')window.scrollTo(0,0)
+ else if(k==='hy')document.getElementById('yeardetail').scrollIntoView({block:'start'})
  else if(k==='adjust')window.scrollTo(0,y)
 }
 function download(kind){
  let data,name
- if(kind==='gu'){
-  name='자치구_'+S.a+'_'+S.b
-  data=[['자치구','시작','종료','대상단지','비교단지','상승률(%)','상승액(만원)','연평균(%)','고점대비(%)','면적','최소거래','최소세대','준공시기'],...sorted(group(compareData(true),c=>c.gu,guList).filter(t=>t.all),S.metric,S.dir).map(t=>[t.name,S.a,S.b,t.all,t.n,t.pct,t.delta,t.cagr,t.draw,S.area,S.min,S.scale,S.era])]
+ if(kind==='size'){
+  name='단지규모별_'+S.a+'_'+S.b
+  data=[['단지 규모','권역','시작연도','종료연도','대상 단지','비교 단지','상승률(%)','상승액(만원)','연평균(%)','고점 대비(%)','면적','최소 거래','준공 시기'],...bySize().map(g=>[g.label,S.region==='all'?'서울 전역':S.region,S.a,S.b,g.all,g.n,g.pct,g.delta,g.cagr,g.draw,areaOpts.find(a=>a[0]===S.area)?.[1],S.min,S.era])]
+ }else if(kind==='gu'){
+  name='자치구_'+scaleLabel()+'_'+S.a+'_'+S.b
+  data=[['자치구','시작','종료','대상단지','비교단지','상승률(%)','상승액(만원)','연평균(%)','고점대비(%)','면적','최소거래','단지 규모','준공시기'],...sorted(group(compareData(true),c=>c.gu,guList).filter(t=>t.all),S.metric,S.dir).map(t=>[t.name,S.a,S.b,t.all,t.n,t.pct,t.delta,t.cagr,t.draw,S.area,S.min,scaleLabel(),S.era])]
  }else if(kind==='complex'||kind==='roster'){
-  name=kind==='roster'?'대단지_명부':'단지별_가격비교'
+  name=kind==='roster'?'대단지_명부':'단지별_가격비교_'+scaleLabel()
   let base=c=>[c.id,c.gu,c.dong,c.name,c.address,c.year,c.households,c.sale,c.category,c.tradeIds.join(' / ')],keys=['관리코드','구','동','단지명','주소','사용승인연도','세대수','분양구분','유형','매매코드']
   data=kind==='roster'?[keys,...C.map(base)]:[[...keys,'전용면적대(㎡)','시작','종료','시작가(만원)','종료가(만원)','시작건수','종료건수','상승률(%)','상승액(만원)','연평균(%)','고점대비(%)','유효거래건수','실질변동률(%)'],...tableRows().map(t=>[...base(t.c),t.size,t.a,t.b,t.start,t.last,t.n1,t.n2,t.pct,t.delta,t.cagr,t.draw,t.vol,S.b===2026?null:t.real])]
  }else if(kind==='detail'){
@@ -91,7 +104,7 @@ document.addEventListener('click',e=>{
   case 'hy':S.hy=+v;go('history');$('#yeardetail').scrollIntoView({block:'start'});return
   case 'toMap':Object.assign(S,defaults,{b:+v,a:+v-1});go('map');return
   case 'rebdetail':rebdetail(+v);return
-  case 'fDetail':S.fId=S.detailId;S.fa=String(S.detailArea);S.fgu=C.find(t=>t.id===S.fId).gu;S.adjust=0;S.rich=false;go('future');return
+  case 'fDetail':S.fId=S.detailId;if(!fits(C.find(t=>t.id===S.fId)))S.scale=500;S.fa=String(S.detailArea);S.fgu=C.find(t=>t.id===S.fId).gu;S.adjust=0;S.rich=false;go('future');return
   case 'csv':download(v);return
  }
  render()

@@ -188,3 +188,6 @@ footer span:first-child{font-weight:700}
 @media(min-width:981px){.ranks{height:0;flex:1 1 0px;min-height:300px}.ranking{min-height:0}.ranks .rankrow{height:47px}}
 @media(max-width:660px){.map g[data-v] tspan{display:none}.controls .seg{overflow-x:auto}.pageHead .export{font-size:.8rem}.matrix .seg{width:100%}.matrix .seg button{padding:8px 6px}}
 .mapPanel h2,.ranking h2{font-weight:720}
+
+.sizepanel{margin-top:18px}.sizepanel .text{color:var(--ink)}.sizepanel .size-on{background:var(--mint);color:var(--teal);padding:5px 9px;border-radius:6px}.sizepanel tr:has(.size-on){background:#f4fbf9}.sizepanel .minor{margin-top:8px}
+@media(max-width:660px){.sizepanel .scroll td:first-child,.sizepanel .scroll th:first-child{position:sticky;left:0;background:#fff}.controls .fSelect{grid-column:1/-1}.controls select{padding-right:26px}.sizepanel .scroll td{padding:10px 7px}}

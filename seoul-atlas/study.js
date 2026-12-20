@@ -1,19 +1,19 @@
 function futureView(){
- let cs=C.filter(x=>Object.keys(x.s).length&&(S.fgu==='all'||x.gu===S.fgu))
+ let cs=C.filter(x=>fits(x)&&Object.keys(x.s).length&&(S.fgu==='all'||x.gu===S.fgu))
  let c=cs.find(x=>x.id===S.fId)||cs.find(t=>t.name==='목동7단지')||cs[0]
- if(!c)return head('미래 시나리오','')+empty('이 구에는 연결된 단지 매매 자료가 없습니다.')+sel('fgu',[['all','모든 자치구'],...guList],'자치구')
+ if(!c)return head('미래 시나리오','')+empty('이 조건에 맞는 매매 자료가 없습니다.')+sel('scale',scaleChoices,'단지 규모')+sel('fgu',[['all','모든 자치구'],...guList],'자치구')
  S.fId=c.id;S.fa=c.s[S.fa]?S.fa:most(c.s)
  const ds=c.s[S.fa],h=S.horizon,sim=simulation(ds,h),base=ds.filter(t=>t[0]>=2025&&t[2]>=3).at(-1)
  let broad=sim.moves.length<4||S.rich,chosen=broad?simulation(H.annual.filter(x=>x.year>=1990).map(x=>[x.year,x.apt,3]),h):sim
  let {quartiles,moves,checks}=chosen
- let controls=`<div class="controls">${sel('fgu',[['all','모든 자치구'],...guList],'자치구')}${sel('fId',cs.map(t=>[t.id,t.name+' · '+t.gu]),'대상 단지','fSelect')}${sel('fa',areas(c.s),'전용면적대')}${seg('horizon',[1,3,5].map(n=>[n,'기준 연도 +'+n+'년']))}</div>`
+ let controls=`<div class="controls">${sel('scale',scaleChoices,'단지 규모')}${sel('fgu',[['all','모든 자치구'],...guList],'자치구')}${sel('fId',cs.map(t=>[t.id,t.name+' · '+t.gu]),'대상 단지','fSelect')}${sel('fa',areas(c.s),'전용면적대')}${seg('horizon',[1,3,5].map(n=>[n,'기준 연도 +'+n+'년']))}</div>`
  let intro=head('미래 시나리오','과거 가격이 움직였던 범위를 최근 실거래가에 적용해 세 가지 경우를 비교합니다.')
  if(!base)return intro+controls+`<section class="panel"><h2>기준 가격이 부족합니다</h2><p class="body">2025년 또는 2026년에 3건 이상의 거래가 있는 면적만 계산합니다. 이 단지의 다른 면적을 선택하면 해당 면적의 표본을 확인할 수 있습니다.</p>${btn('detail',c.id,'거래 이력 보기')}</section>${benchmark()}`
  const [year,v,n]=base, adjusted=r=>Math.max(0,r+S.adjust/100)
  let ma=checks.length?sum(checks.map(t=>t.error))/checks.length:null,flat=checks.length?sum(checks.map(t=>t.flat))/checks.length:null
  const typ=broad?'서울 아파트 매매지수':'선택 단지·면적'
  return intro+controls+`<section class="panel">
- <div class="sectionHead"><h2>${esc(c.name)} · 전용 ${S.fa}㎡대</h2>${btn('detail',c.id,'매매 기록 보기','text')}</div>
+ <div class="sectionHead"><h2>${esc(c.name)} · ${fmt(c.households)}세대 · 전용 ${S.fa}㎡대</h2>${btn('detail',c.id,'매매 기록 보기','text')}</div>
  <p class="body">기준 가격은 ${year}년${year===2026?' 잠정':''} 거래 ${n}건의 중앙값 <b>${won(v)}원</b>입니다. ${year+h}년의 연간 중위가격을 가정합니다. ${year+h===2026?'올해 표본이 부족해 지난해 기준으로 올해 가격을 추정합니다.':''}</p>
  <div class="row wrap pad">${seg('rich',[[false,'같은 단지 이력'],[true,'서울 시장 이력']])}<span class="minor">${typ} · ${h}년 구간 ${moves.length}개</span></div>
  ${!S.rich&&broad?hint('같은 면적에서 확인한 구간이 '+sim.moves.length+'개뿐이어서 서울 전체 KB 매매지수로 대체했습니다. 개별 단지의 특성은 반영되지 않습니다.'):''}
@@ -33,10 +33,13 @@ function aboutView(){
  const urls=[['국토교통부 공동주택 기본 정보','https://www.data.go.kr/data/15058453/openapi.do'],['K-apt 10월 6일 명부 사본','https://github.com/mookyol/seoul-apt/blob/c06b4e14e9658b9b922db46794e9b09d613db780/data/kapt.csv'],['서울시 공동주택 정보','https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do'],['한국부동산원 공시자료','https://www.data.go.kr/data/15106861/fileData.do'],['국토부 실거래 공개 안내','https://rt.molit.go.kr/pt/info/info.do'],['국토부 아파트 매매 실거래가 상세 자료','https://www.data.go.kr/data/15126468/openapi.do'],['매매 사본 · 2006.01~2026.11','https://github.com/kr-ratings/apt-watch/tree/bab591c0ce281e2fd74f44556d8c1279f2494a7f/cache/rt'],['매매 사본 · 2026.12 및 거래코드 명부','https://github.com/mookyol/seoul-apt/tree/889478b2b99b873d8686e320ed267ed8419bdb7b/data'],['서울 자치구 경계 · 통계청 2013, Lucy Park, Apache 2.0, 단순화·투영 변경','https://github.com/southkorea/seoul-maps'],['Pretendard 서체 · 길형진','Pretendard-LICENSE.txt']].map(([name,url])=>({name,url}))
  return head('자료와 방법','2026년 12월 20일에 구성한 고정 자료입니다. 지표마다 최종 관측 시점은 다릅니다.',dl('roster'))+`
  <section class="panel prose"><h2>서울의 어떤 단지를 담았나</h2>
- ${chips([['K-apt 대단지',C.length+'곳',num(sum(C.map(c=>c.households)))+'세대'],['매매 연결',STAT.linked+'곳',num(STAT.rows)+'건'],['분석 원본',num(STAT.all)+'건','2006년 1월~2026년 12월']])}
- <p>국토교통부 공동주택관리정보시스템(K-apt)의 2026년 10월 6일 서울 명부 사본 3404곳 중 관리코드 하나에 1천세대 이상인 곳을 모두 포함했습니다. 분양 250곳, 혼합 119곳, 임대 전용 51곳입니다. 주상복합 11곳도 포함합니다. 도심권은 종로구·중구·용산구입니다.</p>
- <p>임대 전용 단지는 가격 순위에서 뺐습니다. 청담르엘·반포래미안트리니원·디에이치방배·잠실래미안아이파크에서는 매매 기록을 연결하지 못했습니다. 명부 이후 입주했거나 관리코드가 나뉜 ${X.length}개 사례는 단지 탐색 하단에서 따로 확인할 수 있습니다.</p>
+ ${chips([['K-apt 500세대 이상',fmt(C.length)+'곳',num(sum(C.map(c=>c.households)))+'세대'],['매매 연결',STAT.linked+'곳',num(STAT.rows)+'건'],['분석 원본',num(STAT.all)+'건','2006년 1월~2026년 12월']])}
+ <p>국토교통부 공동주택관리정보시스템(K-apt)의 2026년 10월 6일 서울 명부 사본 3404곳 중 관리코드별 500세대 이상인 아파트와 주상복합을 담았습니다. 500~999세대 ${fmt(C.length-420)}곳과 기존 1000세대 이상 420곳입니다. ${[...new Set(C.map(c=>c.sale))].map(k=>k+' '+C.filter(c=>c.sale===k).length+'곳').join(', ')}입니다. 연립주택과 도시형생활주택은 제외했습니다. 도심권은 종로구·중구·용산구입니다.</p>
+ <p>임대 전용 단지와 관사는 명부에만 포함합니다. 분양·혼합 단지 중 ${C.filter(c=>['분양','혼합'].includes(c.sale)&&!Object.keys(c.s).length).length}곳은 매매 기록을 연결하지 못했습니다. 명부 이후 입주했거나 관리코드가 나뉜 ${X.length}개 사례는 단지 탐색 하단에서 따로 확인할 수 있습니다.</p>
  <p>과거에 철거된 대단지나 아직 등록되지 않은 신축까지 망라한 목록은 아닙니다. 과거 순위는 지금 남아 있는 단지만 비교하는 한계가 있습니다. 재건축 ${R.length}곳은 별도 조사 사례입니다.</p>
+ ${basicTable(['단지 규모','명부','세대수 합계','매매 연결','거래 건수'],[500,0,1000].map(s=>{const set=C.filter(c=>fits(c,s));return [scaleLabel(s),num(set.length),num(sum(set.map(c=>c.households))),num(set.filter(c=>Object.keys(c.s).length).length),num(sum(set.flatMap(c=>Object.values(c.s).flat().map(t=>t[2]))))]}))}
+ <details><summary>분양·혼합 중 매매 미연결 단지</summary><p>${C.filter(c=>['분양','혼합'].includes(c.sale)&&!Object.keys(c.s).length).map(c=>c.gu+' '+esc(c.name)).join(', ')}</p></details>
+ <p>세대수는 K-apt 관리대장 기준입니다. 예를 들어 서대문구 더스타일하우스디센트럴은 관리대장 511세대와 <a target="_blank" rel="noopener" href="https://soco.seoul.go.kr/youth/pgm/home/yohome/view.do?homeCode=20000352&amp;menuNo=400002">서울시 청년안심주택 모집 기준 499세대</a>가 다릅니다. 임대 전용이라 가격 비교에는 들어가지 않습니다.</p>
  <h2>가격은 어떻게 비교하나</h2>
  <p>국토교통부 실거래 공개 API를 수집한 공개 사본을 이용했습니다. 현재 명부와 거래코드를 구·동·주소·명칭·연도 등으로 대조하고 사용승인 월 이전 매매와 해제 표시 거래를 제외했습니다. 같은 날 같은 동·층·면적·금액의 거래가 하나로 정리된 경우가 있어 건수는 분석용 기록 수입니다. 2026년은 12월 18일 계약분까지 일부만 담았습니다.</p>
  <p>2016년 1월~2026년 11월의 두 수집본을 월·코드·면적·층·가격으로 대조했습니다. 기본본 72만8491건 중 72만8306건이 일치했습니다. 두 사본은 같은 API에서 나왔고, 초기 10년은 별도 교차검증을 하지 못했습니다. 신고 정정과 해제, 특수거래, 매칭 오류가 남을 수 있어 기사에 인용할 숫자는 원자료 재확인이 필요합니다.</p>

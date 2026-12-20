@@ -1,5 +1,5 @@
 'use strict';
-const defaults={step:1,a:2015,b:2025,area:'all',era:'all',scale:1000,min:3,region:'all',metric:'pct',dir:-1,gu:'all',query:'',only:false,type:'all',period:'fixed',sort:'pct',order:-1,limit:40}
+const defaults={step:1,a:2015,b:2025,area:'all',era:'all',scale:500,min:3,region:'all',metric:'pct',dir:-1,gu:'all',query:'',only:false,type:'all',period:'fixed',sort:'pct',order:-1,limit:40}
 const S={...defaults,tab:'map',pins:[],hist:'apt',span:1,hy:2002,kind:'all',from:1990,until:2025,rq:'',rg:'all',rs:'newYear',fgu:'all',fId:null,fa:null,horizon:3,adjust:0,rich:false}
 const guList=GEO.map(g=>g[0]).sort(),eras=['1990년 이전','1990년대','2000년대','2010년대','2020년 이후']
 const labels={pct:'상승률',delta:'상승액',cagr:'연평균',draw:'고점 대비',last:'종료 가격',vol:'거래량',year:'준공연도',households:'세대수'}
@@ -10,7 +10,10 @@ const normal=t=>String(t??'').replace(/[\s·()\-]/g,'').toLowerCase()
 const era=y=>eras[y<1990?0:y<2000?1:y<2010?2:y<2020?3:4]
 const match=(c,q)=>normal([c.gu,c.dong,c.name,c.address,...(c.aliases||[])].join(' ')).includes(normal(q))
 const CPI=y=>H.annual.find(t=>t.year===y)?.cpi??H.partial.cpi
-const eligible=(c)=> (S.region==='all'||H.districts[S.region].includes(c.gu))&&(S.era==='all'||era(c.year)===S.era||S.era==='1990+'&&c.year>=1990||S.era==='2000+'&&c.year>=2000)&&c.households>=S.scale
+const scaleChoices=[[500,'500세대 이상'],[0,'500~999세대'],...[1000,1500,2000,3000,5000].map(x=>[x,fmt(x)+'세대 이상'])]
+const scaleLabel=(s=S.scale)=>scaleChoices.find(x=>x[0]===s)?.[1]
+const fits=(c,s=S.scale)=>s===0?c.households>=500&&c.households<1000:c.households>=s
+const eligible=(c,scale=S.scale)=> (S.region==='all'||H.districts[S.region].includes(c.gu))&&(S.era==='all'||era(c.year)===S.era||S.era==='1990+'&&c.year>=1990||S.era==='2000+'&&c.year>=2000)&&fits(c,scale)
 function metrics(c,mode='fixed',s=S){
  let best=null,score=-1
  const bySize=Object.entries(c.s)
@@ -34,7 +37,7 @@ function most(s){
  return a.sort((x,y)=>sum(s[y].map(t=>t[2]))-sum(s[x].map(t=>t[2])))[0]
 }
 function compareData(map=false){
- let base=C.filter(eligible)
+ let base=C.filter(c=>eligible(c))
  if(!map)base=base.filter(c=>(S.gu==='all'||S.gu===c.gu)&&match(c,S.query)&&(S.type==='all'||c.sale===S.type))
  return base.map(c=>metrics(c,map?'fixed':S.period)||{c,year:c.year,households:c.households})
 }
