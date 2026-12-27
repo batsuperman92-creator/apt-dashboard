@@ -291,7 +291,7 @@ const appInstall=(()=>{
 #doolzip .endline .plain,#doolzip .endline a{padding:6px 0;min-height:44px;font-size:14px;gap:5px;color:var(--brand)}
 #doolzip .endline a{display:inline-flex;align-items:center;font-weight:620}
 #doolzip .endline .plain{color:var(--hint)}
-#doolzip .dock{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--paper);padding:6px 2px;border:1px solid var(--line);border-radius:18px;margin:12px 0;z-index:5}
+#doolzip .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--paper);padding:6px 2px;border:1px solid var(--line);border-radius:18px;margin:12px 0;z-index:5}
 #doolzip .dock button{min-height:57px;display:flex;flex-direction:column;border:0;gap:4px;background:transparent;font-size:13px;line-height:1.25;text-align:center;color:var(--hint);padding:4px 1px;font-weight:550}
 #doolzip .dock .active{color:var(--brand);font-weight:750;background:var(--aqua);border-radius:14px}
 #doolzip .dock .active svg{stroke-width:2.4}
@@ -387,7 +387,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 */
-const lucideIconList={"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"building-2":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"archive":[["rect",{"width":"20","height":"5","x":"2","y":"3","rx":"1"}],["path",{"d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"}],["path",{"d":"M10 12h4"}]],"heart":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"refresh-cw":[["path",{"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}],["path",{"d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{"d":"M8 16H3v5"}]],"settings-2":[["path",{"d":"M14 17H5"}],["path",{"d":"M19 7h-9"}],["circle",{"cx":"17","cy":"17","r":"3"}],["circle",{"cx":"7","cy":"7","r":"3"}]],"external-link":[["path",{"d":"M15 3h6v6"}],["path",{"d":"M10 14 21 3"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"}]],"house-heart":[["path",{"d":"M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]]};window.lucide={createIcons(){for(const el of document.querySelectorAll("i[data-lucide]")){const name=el.getAttribute("data-lucide"),shapes=lucideIconList[name];if(!shapes)continue;const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:17,height:17,fill:"none",stroke:"currentColor","stroke-width":1.9,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true}))svg.setAttribute(k,v);for(const [tag,attrs] of shapes){let obj=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v);svg.appendChild(obj)}el.replaceWith(svg)}
+const lucideIconList={"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"building-2":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"heart":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"refresh-cw":[["path",{"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}],["path",{"d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{"d":"M8 16H3v5"}]],"settings-2":[["path",{"d":"M14 17H5"}],["path",{"d":"M19 7h-9"}],["circle",{"cx":"17","cy":"17","r":"3"}],["circle",{"cx":"7","cy":"7","r":"3"}]],"external-link":[["path",{"d":"M15 3h6v6"}],["path",{"d":"M10 14 21 3"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"}]],"house-heart":[["path",{"d":"M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]]};window.lucide={createIcons(){for(const el of document.querySelectorAll("i[data-lucide]")){const name=el.getAttribute("data-lucide"),shapes=lucideIconList[name];if(!shapes)continue;const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:17,height:17,fill:"none",stroke:"currentColor","stroke-width":1.9,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true}))svg.setAttribute(k,v);for(const [tag,attrs] of shapes){let obj=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v);svg.appendChild(obj)}el.replaceWith(svg)}
 }};
 // Works offline in secure contexts. No network access, storage or logging.
 async function openSnapshot(envelope, accessCode) {
@@ -548,12 +548,12 @@ function isEvent(r){
 }
 function priority(r){return isEvent(r)?0:r.check?.tag==='광고 확인'||r.state==='게시 중'?1:2}
 function visible(){
- return rows().filter(r=>filter==='arch'?r.archive||!available(r):filter==='all'?!r.archive&&available(r):current(r)&&(filter==='fit'||filter==='like'&&r.like||filter==='new'&&isEvent(r)||filter===r.group))
+ return rows().filter(r=>filter==='all'?available(r):current(r)&&(filter==='fit'||filter==='like'&&r.like||filter==='new'&&isEvent(r)||filter===r.group))
  .sort((a,b)=>sort==='default'?priority(a)-priority(b):sort==='year'?(b.year||0)-(a.year||0):sort==='area'?parseFloat(a.area)-parseFloat(b.area):(a[sort]??Infinity)-(b[sort]??Infinity));
 }
 function report(r){
  const t=r.check?.tag;
- if(!available(r))return r.archive?'보관':r.state==='계약 완료'?'계약 완료':'게시 종료';
+ if(!available(r))return r.state==='계약 완료'||t==='계약 완료'?'계약 완료':'게시 종료';
  if(r.state==='게시 중')return '직접 확인';
  if(t==='광고 확인')return (r.source||'광고')+' 확인';
  if(['가격 차이','가격 변동','재등록 후보','검색 기록','캡처 기준'].includes(t))return t;
@@ -573,14 +573,14 @@ function tile(r){
  '<div class="endline">'+a(r.ad||nhref(r),(r.ad?'광고 보기':nlabel(r))+' '+icon('external-link'),'out')+btn('detail',(r.notes?.length?'메모 '+r.notes.length+' · ':'')+'상세 보기 '+icon('chevron-right'),'plain')+'</div></article>';
 }
 function dock(){
- const cur=mode==='list'?(filter==='like'?'like':filter==='arch'?'arch':'fit'):mode;
- return '<nav class="dock" aria-label="우리집 메뉴">'+[['fit','house','매물'],['like','heart','찜'],['compare','columns-2','비교'],['watch','building-2','단지'],['arch','archive','보관']].map(([key,ic,n])=>btn('tab',icon(ic)+n,cur===key?'active':'','data-key="'+key+'"'+(cur===key?' aria-current="page"':''))).join('')+'</nav>';
+ const cur=mode==='list'?(filter==='like'?'like':'fit'):mode;
+ return '<nav class="dock" aria-label="우리집 메뉴">'+[['fit','house','매물'],['like','heart','찜'],['compare','columns-2','비교'],['watch','building-2','단지']].map(([key,ic,n])=>btn('tab',icon(ic)+n,cur===key?'active':'','data-key="'+key+'"'+(cur===key?' aria-current="page"':''))).join('')+'</nav>';
 }
 function listHTML(){
  const active=rows().filter(current),list=visible(), cnt=k=>active.filter(r=>r.group===k).length, nw=active.filter(isEvent).length;
  const data=state.modelContent,stamp=short(data.scanDate||'').replace('.','월 ')+'일';
- const heading=filter==='like'?'찜한 매물':filter==='arch'?'보관한 매물':filter==='new'?'신규·재등록':filter==='watch'?'관심단지':filter==='extra'?'교통 후보':'전체 후보';
- const picked=['arch','like'].includes(filter);
+ const heading=filter==='like'?'찜한 매물':filter==='new'?'신규·재등록':filter==='watch'?'관심단지':filter==='extra'?'교통 후보':'전체 후보';
+ const picked=filter==='like';
  const tabs=[['fit','전체',active.length],['watch','관심',cnt('watch')],['extra','교통',cnt('extra')],['new','신규',nw]];
  return '<div class="apphead"><div class="branding"><span class="logo">'+icon('house')+'</span>우리집 후보</div><div class="actions">'+
  (standalone?btn('refresh',icon('refresh-cw'),'plain','aria-label="새로고침"')+btn('setting',icon('settings-2'),'plain','aria-label="설치 및 설정"'):btn('add',icon('plus'),'primary','aria-label="매물 추가"'))+'</div></div>'+
@@ -590,8 +590,8 @@ function listHTML(){
  (!standalone?dock():'')+
  (!picked?'<div class="segments">'+tabs.map(([key,n,total])=>btn('filter',n+' <span>'+total+'</span>',filter===key?'active':'','data-key="'+key+'" aria-pressed="'+(key===filter)+'"')).join('')+'</div>':'')+
  '<div class="tools"><strong>'+heading+' '+list.length+'</strong><div class="sortbox"><select class="sort" id="dz-sort" aria-label="정렬 방식">'+[['default','신규·확인 순'],['dep','보증금 낮은 순'],['rent','월세 낮은 순'],['walk','역 가까운 순'],['year','최근 준공 순'],['area','면적 작은 순']].map(([k,n])=>'<option value="'+k+'" '+(sort===k?'selected':'')+'>'+n+'</option>').join('')+'</select>'+icon('chevron-down')+'</div></div>'+
- (filter==='arch'?'<p class="sub">게시가 끝난 매물과 직접 보관한 기록입니다.</p>':filter==='like'&&standalone?'<p class="sub">이 기기에 저장한 찜입니다.</p>':'')+
- '<div class="homes">'+(list.map(tile).join('')||'<div class="empty">'+(filter==='like'?'마음에 드는 집의 하트를 눌러보세요.':filter==='new'?'이번 점검에서 새로 확인된 매물이 없습니다.':filter==='arch'?'보관한 매물이 없습니다.':'해당하는 매물이 없습니다.')+'</div>')+'</div>'+
+ (filter==='like'&&standalone?'<p class="sub">이 기기에 저장한 찜입니다.</p>':'')+
+ '<div class="homes">'+(list.map(tile).join('')||'<div class="empty">'+(filter==='like'?'마음에 드는 집의 하트를 눌러보세요.':filter==='new'?'이번 점검에서 새로 확인된 매물이 없습니다.':'해당하는 매물이 없습니다.')+'</div>')+'</div>'+
  '<div class="foot">* 같은 평형 기준의 욕실 수입니다. 캡처·검색 기록은 현재 게시 여부를 다시 확인해야 합니다.</div>';
 }
 function watchMobile(){
@@ -652,7 +652,7 @@ function incoming(incoming,first=false){
    if(old&&JSON.stringify(old)!==JSON.stringify(pick()))notify('같은 매물에 새 내용이 있어요. 입력 내용을 복사하고 다시 열어 주세요.',true);
    return;
  }
- if(mode==='detail'&&!pick())mode='list';
+ if(mode==='detail'&&(!pick()||!available(pick())))mode='list';
  render();
 }
 incoming(mobile?.widgetState,true);
@@ -667,7 +667,7 @@ async function commit(change,where,text){
   change(draft.modelContent.rows,draft.modelContent);
   draft.modelContent.rev=(Number(draft.modelContent.rev)||0)+1;
   draft.modelContent.updated=Date.now();
-  if(new TextEncoder().encode(JSON.stringify(draft)).length>2000000)throw Error('저장 공간이 부족합니다. 보관함의 불필요한 매물을 지운 뒤 다시 저장해 주세요.');
+  if(new TextEncoder().encode(JSON.stringify(draft)).length>2000000)throw Error('저장 공간이 부족합니다. 입력한 메모를 따로 복사한 뒤 저장 공간을 확인해 주세요.');
   busy=true;
   const prev=state;
   app.setAttribute('aria-busy','true');
@@ -707,7 +707,7 @@ function view(r){
  '<div class="panel">'+a(state.modelContent.page,'함께 쓰는 메모 열기')+'<p class="tiny">공유 페이지의 해당 매물 상세에서 함께 메모할 수 있습니다.</p></div></article>'
 }
 function compare(){
- const list=['arch','all'].includes(filter)?rows().filter(current):visible();
+ const list=filter==='all'?rows().filter(current):visible();
  return header('비용 비교')+'<label>보증금에 적용할 연이율 (%)<input type="number" step="0.1" min="0" max="100" id="dz-rate" value="'+rate+'"></label><div class="txt">환산 월비용은 월세에 보증금 전체의 한 달 이자를 더한 값입니다. 관리비는 제외합니다.</div><div class="foot">단위 만원</div><div class="compare head"><span>매물</span><span>보증금</span><span>월세</span><span>환산 월비용</span></div>'+
  (list.map(r=>'<div class="compare" data-id="'+r.id+'">'+btn('detail',esc(r.name)+'<div class="tiny">'+esc(r.dong)+'</div>','plain')+'<span>'+(r.dep==null?'—':num(r.dep))+'</span><span>'+(r.rent==null?'—':num(r.rent))+'</span><span class="total"></span></div>').join('')||'<p class="empty">이 목록에 비교할 후보가 없습니다.</p>')
 }
@@ -740,24 +740,21 @@ app.addEventListener('click',e=>{
  const r=pick();
  flash.textContent='';
  if(act==='tab'){
-  const page=b.dataset.key; if(['fit','like','arch'].includes(page)){mode='list';filter=page}else{mode=page;if(mode==='compare'&&['arch','all'].includes(filter))filter='fit'}render();if(standalone)window.scrollTo(0,0);return
+  const page=b.dataset.key; if(['fit','like'].includes(page)){mode='list';filter=page}else{mode=page;if(mode==='compare'&&filter==='all')filter='fit'}render();if(standalone)window.scrollTo(0,0);return
  }
  if(standalone&&['shareapp','copycode','refresh','lock'].includes(act))return mobile.action(act,notify);
  
  if(act==='like')return update(r=>{r.like=!r.like},mode,r.like?'찜을 해제했어요.':'이 기기에 찜했어요.');
- if(act==='archive')return update(r=>{r.archive=!r.archive;filter=r.archive?'arch':'all'},'list',r.archive?'후보로 복원했어요.':'보관했어요. 일일 대조에서 제외됩니다.');
  if(act==='mark'){
   const v=app.querySelector('#dz-state').value;
   return update(r=>{log(r,'직접 확인 · '+r.state+' → '+v);r.state=v;r.seen=now();if(v==='재등장'||v==='게시 중'){delete r.hidden;if(['게시 종료','계약 완료'].includes(r.check?.tag))delete r.check;if(v==='재등장'){r.event='재등록';r.eventDate=now()}}},'detail','확인 내용을 기록했어요.');
  }
- if(['erase','remove'].includes(act)){
-  const rm=act==='remove';
-  let anchor=rm?app.querySelector('#dz-confirm'):b.closest('.between');
-  anchor.innerHTML='<span>'+(rm?'이 매물과 기록을 모두 삭제할까요?':'메모를 삭제할까요?')+'</span> '+btn('detail','취소','plain')+btn(rm?'destroy':'drop','삭제','danger','data-i="'+(Number(b.dataset.i)||0)+'"');
+ if(act==='erase'){
+  const anchor=b.closest('.between');
+  anchor.innerHTML='<span>메모를 삭제할까요?</span> '+btn('detail','취소','plain')+btn('drop','삭제','danger','data-i="'+(Number(b.dataset.i)||0)+'"');
   return;
  }
  if(act==='drop')return update(r=>r.notes.splice(Number(b.dataset.i),1),'detail','메모를 지웠어요.');
- if(act==='destroy'&&r.archive)return commit(list=>{const i=list.findIndex(x=>x.id===id&&x.archive);if(i>=0)list.splice(i,1)},'list','보관함에서 삭제했어요.');
  if(act==='filter'){filter=b.dataset.key;mode='list'}
  else{
   if(act==='detail'&&['list','compare'].includes(mode)){back=mode;previousY=window.scrollY||0;}
@@ -832,4 +829,3 @@ window.addEventListener('online',()=>refresh(false));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh(false)});
 setInterval(()=>{if(!document.hidden)refresh(false)},15*60*1000);
 </script></body></html>
-
