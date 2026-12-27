@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'self';base-uri 'none';object-src 'none';form-action 'none';worker-src 'self'">
+<meta name="theme-color" content="#F7F8FA"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#111b25">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="우리집"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>우리집 후보</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:light-dark(#f7f8fa,#111b25);color:light-dark(#182940,#e8eef6);-webkit-text-size-adjust:100%}
+body{margin:0;padding:calc(env(safe-area-inset-top) + 14px) max(14px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 100px) max(14px,env(safe-area-inset-left));letter-spacing:-.03em}
+#doolzip[hidden],#gate[hidden]{display:none}
+body #doolzip{container-type:normal}
+body #dz-main{container-type:inline-size}
+body #doolzip #dz-main .dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);margin:0;width:min(100%,960px);border-radius:20px 20px 0 0;box-sizing:border-box;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #15283808}
+body #dz-flash:not(:empty){position:fixed;z-index:20;bottom:calc(83px + env(safe-area-inset-bottom));width:min(85%,450px);left:50%;transform:translateX(-50%);box-shadow:0 3px 16px #10192028}
+#gate{max-width:370px;margin:clamp(24px,8vh,86px) auto 0;padding:0 10px;word-break:keep-all}
+#gate h1{margin:14px 0 0;font-size:28px;letter-spacing:-.06em}
+#gate img{width:80px;border-radius:23px;box-shadow:0 6px 16px #095b521e}
+#gate p{margin:9px 0 20px;color:light-dark(#516379,#bdcbda)}
+#gate label{display:block;font-weight:650;font-size:15px}
+#gate input,#gate button{display:block;font:inherit;box-sizing:border-box;padding:14px 15px;border:1px solid light-dark(#d7dfe7,#56606c);border-radius:14px;width:100%;margin:8px 0 12px}
+#gate button{background:#006d5a;color:white;font-weight:650;border-color:#006d5a;min-height:52px;cursor:pointer}
+#gate #err{font-size:14px;color:light-dark(#a53b18,#ffc998);margin-bottom:11px}
+#gate details{padding-top:14px;border-top:1px solid light-dark(#d7dfe7,#56606c);margin-top:24px;font-size:15px}
+#gate summary{font-weight:600;cursor:pointer}
+button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style></head><body>
+<section id="gate"><img width="80" height="80" src="./apple-touch-icon.png" alt=""><h1>우리집 후보</h1><p>둘이 함께 고른 집과 새로 나온 월세 매물을 한곳에서 확인하세요.</p>
+<form id="unlock"><label for="pass">열람 코드</label><input id="pass" type="password" name="access" autocapitalize="none" spellcheck="false" autocomplete="off" required maxlength="100" placeholder="공유받은 코드를 붙여넣으세요"><div id="err" role="alert"></div><button type="submit">매물 목록 열기</button></form>
+<p style="font-size:14px">이 기기에 열람 코드가 저장됩니다. 개인 기기에서만 사용하세요.</p>
+<details open><summary>아이폰에 설치하기</summary><p>Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하고 <b>웹 앱으로 열기</b>를 켜세요. 홈 화면의 우리집 아이콘을 눌러 열람 코드를 입력하세요.</p></details></section>
+<div hidden id="doolzip" lang="ko">
+  <div id="dz-flash" role="status" aria-live="polite"></div>
+  <div id="dz-main"></div>
+</div>
+<style>
+#doolzip{color-scheme:light dark;--ink:light-dark(#192836,#e9f0f7);--hint:light-dark(#5d6c7b,#a5b6c7);--brand:light-dark(#0c6659,#78dbbd);--main:light-dark(#096858,#136759);--line:light-dark(#dfe5e9,#414951);--paper:light-dark(#fff,#202932);--soft:light-dark(#f3f6f8,#2c3641);--aqua:light-dark(#e5f6ef,#1d453e);--amber:light-dark(#92501d,#ffc994);--cream:light-dark(#fff1df,#503929);--rose:light-dark(#ce4a61,#ff91a4);font:15px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);container-type:inline-size;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#doolzip *{box-sizing:border-box;min-width:0}
+#doolzip h2,#doolzip h3,#doolzip p,#doolzip dl,#doolzip dd{margin:0}
+#doolzip button,#doolzip select,#doolzip a,#doolzip input,#doolzip textarea{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
+#doolzip button,#doolzip .link,#doolzip select{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:38px;border:1px solid var(--line);background:var(--paper);padding:7px 12px;border-radius:11px;font-size:14px;font-weight:600;transition:background .14s}
+#doolzip button:hover,#doolzip .link:hover{background:var(--soft)}
+#doolzip :focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+#doolzip .primary{background:var(--main);border-color:var(--main);color:#fff}
+#doolzip .primary:hover{background:#085446}
+#doolzip .plain{border:none;background:none;padding:4px;min-height:32px;color:var(--hint)}
+#doolzip .plain:hover{color:var(--brand)}
+#doolzip .danger{color:var(--rose)}
+#doolzip .heart{width:36px;height:36px;min-height:36px;flex-shrink:0}
+#doolzip .liked{color:var(--rose)}
+#doolzip .liked svg{fill:currentColor}
+#doolzip .top,#doolzip .row,#doolzip .between,#doolzip .controls,#doolzip .pills,#doolzip .tabs{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#doolzip .between,#doolzip .top,#doolzip .controls{justify-content:space-between}
+#doolzip .top{gap:10px;margin:4px 0 16px}
+#doolzip .title{font-size:21px;font-weight:750;display:flex;align-items:center;gap:7px;letter-spacing:-.055em}
+#doolzip .title span{color:var(--brand)}
+#doolzip .controls{margin-bottom:14px;gap:10px 6px}
+#doolzip .pills{gap:3px}
+#doolzip .pills button{border:0;background:transparent;color:var(--hint);font-weight:500;padding:7px 10px;min-height:34px;border-radius:20px;gap:5px}
+#doolzip .pills .active{background:var(--aqua);font-weight:700;color:var(--brand)}
+#doolzip .sort{border:none;background:transparent;font-size:13px;color:var(--hint);padding:3px 0;min-height:32px}
+#doolzip option{background:var(--paper)}
+#doolzip .homes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#doolzip .home,#doolzip .box{border:1px solid var(--line);border-radius:17px;padding:16px;background:var(--paper)}
+#doolzip .home{display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 3px #192f4405}
+#doolzip .homehead{display:flex;justify-content:space-between;align-items:flex-start;gap:3px}
+#doolzip .place,#doolzip .tiny{color:var(--hint);font-size:13px}
+#doolzip .place{display:flex;gap:5px;align-items:center;margin-bottom:3px}
+#doolzip .name{font-size:17px;font-weight:700;line-height:1.4;letter-spacing:-.045em}
+#doolzip .name b{display:inline-block;color:var(--hint);font-size:14px;font-weight:550}
+#doolzip .summary{display:flex;align-items:center;gap:14px;flex:1}
+#doolzip .art{width:clamp(78px,13cqw,106px);flex:none;aspect-ratio:1;overflow:hidden;border-radius:12px;display:flex}
+#doolzip .facts{display:flex;flex-flow:column;gap:3px;flex:1}
+#doolzip .price{display:flex;gap:3px 6px;flex-wrap:wrap;align-items:center;line-height:1.3;margin-bottom:3px;font-size:19px;letter-spacing:-.055em;font-weight:750}
+#doolzip .price em{color:var(--hint);font-size:14px;font-weight:450;font-style:normal}
+#doolzip .price strong{color:var(--brand);font-weight:750}
+#doolzip .facts p{font-size:14px;color:var(--hint)}
+#doolzip .strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#doolzip .tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;border-radius:6px;padding:3px 7px;color:var(--hint);background:var(--soft);font-weight:600}
+#doolzip .tag.warn{color:var(--amber);background:var(--cream)}
+#doolzip .tag.ok{color:var(--brand);background:var(--aqua)}
+#doolzip .homefoot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:11px}
+#doolzip .homefoot .plain,#doolzip .green{color:var(--brand)}
+#doolzip .n{font:bold 13px/18px system-ui;background:#08a653;color:white;border-radius:4px;width:18px;text-align:center}
+#doolzip .txt{color:var(--hint);font-size:14px;margin-top:4px}
+#doolzip .box{display:grid;gap:14px}
+#doolzip .panel{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+#doolzip .panel h3{font-size:16px;letter-spacing:-.035em}
+#doolzip .board{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+#doolzip .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px}
+#doolzip .whole{grid-column:1/-1}
+#doolzip label{display:grid;gap:5px;font-size:14px;color:var(--hint)}
+#doolzip input,#doolzip textarea,#doolzip .box select{padding:9px 10px;background:var(--paper);border-radius:9px;border:1px solid var(--line);color:var(--ink);width:100%;font-size:16px;min-height:43px;font-weight:400}
+#doolzip textarea{resize:vertical}
+#doolzip .note,#doolzip .pale{background:var(--soft);padding:12px 14px;border-radius:11px;font-size:14px;white-space:pre-wrap}
+#doolzip .note{display:grid;gap:5px}
+#doolzip .slot{display:grid;gap:10px}
+#doolzip .history{font-size:14px;display:grid;gap:7px}
+#doolzip .empty{padding:22px 0;color:var(--hint);text-align:center;grid-column:1/-1}
+#doolzip .foot{margin-top:13px;font-size:13px;color:var(--hint)}
+#doolzip .line{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+#doolzip .line>*:first-child{flex:1}
+#doolzip .line button{flex:none}
+#doolzip .compare{display:grid;grid-template-columns:1.8fr repeat(3,1fr);gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:right}
+#doolzip .compare>*:first-child{text-align:left}
+#doolzip .compare .plain{display:block;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.04em}
+#doolzip .compare .total{color:var(--brand);font-weight:700}
+#doolzip .compare.head{font-size:13px;background:var(--soft);border:0;border-radius:8px;padding:9px 5px;color:var(--hint)}
+#doolzip .alert,#dz-flash:not(:empty){padding:10px 13px;background:var(--aqua);color:var(--brand);border-radius:10px;margin-bottom:10px;font-size:14px}
+#doolzip .alert:empty{display:none}
+#doolzip .alert.error,#dz-flash.error:not(:empty){color:var(--amber);background:var(--cream)}
+@container(max-width:645px){#doolzip .homes{grid-template-columns:1fr;gap:12px}#doolzip .art{width:92px}#doolzip .fields{grid-template-columns:1fr 1fr}}
+@container(max-width:430px){#doolzip .title{font-size:19px}#doolzip .home,#doolzip .box{padding:13px}#doolzip .summary{gap:11px}#doolzip .art{width:79px}#doolzip .price{font-size:18px}#doolzip .pills button{padding:6px 8px}#doolzip .compare{font-size:13px;gap:5px;grid-template-columns:1.35fr 1fr .7fr .95fr}#doolzip .top .row{gap:6px}#doolzip .top button{padding:7px 9px}#doolzip .facts p{font-size:13px}}
+@media(pointer:coarse){#doolzip button,#doolzip .link,#doolzip select,#doolzip .plain,#doolzip .pills button{min-height:44px}}
+#doolzip .dz-profile{font-size:14px;display:grid;gap:3px}
+#doolzip .dz-sta{color:var(--brand);font-weight:650}
+#doolzip .dz-profile .txt{margin:0}
+#doolzip .dz-criteria{border-radius:13px;padding:13px 16px 8px;background:var(--soft);margin:0 0 13px}
+#doolzip .dz-range{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;font-size:14px;margin-bottom:7px}
+#doolzip .dz-range b{color:var(--brand);font-weight:700}
+#doolzip .dz-route{display:grid;grid-template-columns:106px auto;font-size:14px}
+#doolzip .dz-wrow{display:grid;grid-template-columns:84px auto;gap:10px;align-items:center}
+#doolzip .dz-wrow a{font-size:13px;padding:6px 5px}
+#doolzip .title span{font-variant-numeric:tabular-nums}
+#doolzip .home .tag{white-space:normal}
+#doolzip .summary{flex:0 1 auto}
+#doolzip .homefoot{margin-top:auto}
+#doolzip .art{width:clamp(76px,12cqw,94px)}
+#doolzip .box h3{font-size:16px}
+@container(max-width:450px){#doolzip .dz-range{gap:4px 12px}#doolzip .dz-criteria{padding:10px}#doolzip .dz-profile{font-size:14px}#doolzip .dz-wrow{grid-template-columns:67px auto;gap:6px}#doolzip .dz-wrow input{font-size:14px}#doolzip .dz-route{grid-template-columns:90px auto}#doolzip .controls{gap:4px}}
+
+#doolzip{--ink:light-dark(#182940,#f1f4f8);--hint:light-dark(#53657b,#b6c3d4);--brand:light-dark(#006b56,#70e0be);--main:light-dark(#067560,#06624f);font-size:16px;letter-spacing:-.035em;max-width:960px;margin:0 auto}
+#doolzip .branding{display:flex;align-items:center;gap:9px;font-size:23px;letter-spacing:-.055em;font-weight:800}
+#doolzip .branding i,#doolzip .branding svg{color:var(--brand)}
+#doolzip .branding .logo{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:var(--main);color:white}
+#doolzip .logo svg{color:white;width:23px;height:23px}
+#doolzip .apphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 1px 12px}
+#doolzip .apphead .actions{display:flex;gap:4px}
+#doolzip .actions button,#doolzip .heart{width:44px;height:44px;flex-shrink:0;border-radius:50%}
+#doolzip .actions svg,#doolzip .heart svg,#doolzip .dock svg{width:22px;height:22px}
+#doolzip .insight{position:relative;overflow:hidden;background:light-dark(#ddf4ea,#163e38);border-radius:21px;padding:18px 19px;margin-bottom:12px;isolation:isolate}
+#doolzip .insight h2{font-size:22px;letter-spacing:-.055em;font-weight:760;line-height:1.4;margin:5px 0 7px}
+#doolzip .insight h2 b{color:var(--brand)}
+#doolzip .insight .stamp{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:650;color:var(--brand)}
+#doolzip .insight .stats{font-size:14px;font-weight:500}
+#doolzip .insight .town{position:absolute;width:155px;height:155px;bottom:-23px;right:5px;opacity:.96;z-index:-1;pointer-events:none}
+#doolzip .insight .town svg{width:100%;height:100%}
+#doolzip .town svg>rect:first-of-type{fill:none}
+#doolzip .insight .town:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,light-dark(#ddf4ea,#163e38),transparent 30%)}
+#doolzip .conditions{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 3px 12px;font-size:14px;color:var(--hint)}
+#doolzip .conditions b{color:var(--ink);font-weight:650}
+#doolzip .segments{display:flex;align-items:center;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+#doolzip .segments button{border:0;min-height:43px;border-radius:14px;padding:7px 13px;color:var(--hint);background:var(--paper);font-size:14px;white-space:nowrap}
+#doolzip .segments button.active{background:var(--ink);color:var(--paper)}
+#doolzip .segments button span{opacity:.87;font-size:13px}
+#doolzip .tools{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;padding:0 2px}
+#doolzip .tools strong{font-size:17px}
+#doolzip .sortbox{display:flex;position:relative;align-items:center;gap:3px}
+#doolzip .sortbox svg{pointer-events:none;position:absolute;right:3px}
+#doolzip .sort{appearance:none;font-size:14px;padding:8px 24px 8px 7px;min-height:44px;font-weight:550}
+#doolzip .home{gap:0;padding:0;overflow:hidden;border-radius:20px;display:flex;box-shadow:0 3px 10px #132d4905}
+#doolzip .home .heart{position:absolute;top:7px;right:7px;z-index:2;color:var(--hint)}
+#doolzip .home .heart.liked{color:var(--rose)}
+#doolzip .home{position:relative}
+#doolzip .tap{border:0;width:100%;background:transparent;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;text-align:left;padding:16px 16px 11px;flex:1}
+#doolzip .tap:focus-visible{outline-offset:-3px}
+#doolzip .tap:hover{background:var(--soft)}
+#doolzip .statusline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-right:32px;line-height:1.5}
+#doolzip .tag{border-radius:7px;font-weight:650;font-size:12.5px;letter-spacing:-.025em}
+#doolzip .tag.fresh{color:white;background:#00735c}
+#doolzip .price{font-size:23px;line-height:1.4;margin:0;letter-spacing:-.045em}
+#doolzip .price strong{font-size:22px}
+#doolzip .price em{font-size:15px;padding:0 2px}
+#doolzip .tap .name{font-size:17px;letter-spacing:-.045em;font-weight:680;margin-right:9px}
+#doolzip .tap .name b{font-weight:500}
+#doolzip .spec{display:flex;gap:5px 8px;align-items:center;flex-wrap:wrap;color:var(--hint);font-size:14px;font-weight:500}
+#doolzip .spec i{height:12px;width:1px;background:var(--line)}
+#doolzip .rail{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:14px;font-weight:650;line-height:1.5}
+#doolzip .rail span{font-size:12px;font-weight:650;border-radius:7px;color:white;padding:2px 6px}
+#doolzip .rail small{color:var(--hint);font-weight:500;font-size:14px}
+#doolzip .home .endline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 1px;margin:0 16px;border-top:1px solid var(--line)}
+#doolzip .endline .plain,#doolzip .endline a{padding:6px 0;min-height:44px;font-size:14px;gap:5px;color:var(--brand)}
+#doolzip .endline a{display:inline-flex;align-items:center;font-weight:620}
+#doolzip .endline .plain{color:var(--hint)}
+#doolzip .dock{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--paper);padding:6px 2px;border:1px solid var(--line);border-radius:18px;margin:12px 0;z-index:5}
+#doolzip .dock button{min-height:57px;display:flex;flex-direction:column;border:0;gap:4px;background:transparent;font-size:13px;line-height:1.25;text-align:center;color:var(--hint);padding:4px 1px;font-weight:550}
+#doolzip .dock .active{color:var(--brand);font-weight:750;background:var(--aqua);border-radius:14px}
+#doolzip .dock .active svg{stroke-width:2.4}
+#doolzip .foot{line-height:1.6}
+#doolzip .sub{padding:6px 3px 12px;color:var(--hint);font-size:14px}
+#doolzip .helper{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;display:grid;gap:11px;margin:12px 0}
+#doolzip .helper h3{font-size:17px}
+#doolzip .helper p{font-size:15px}
+#doolzip .dz-wrow button,#doolzip .dz-wrow input{font-size:16px;min-height:44px}
+#doolzip .watchlink{display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--line);padding:14px 1px;font-size:15px}
+#doolzip .watchlink strong{color:var(--brand);font-size:14px;white-space:nowrap}
+#doolzip .watchlink span{font-weight:600}
+#doolzip .tiny{font-weight:500}
+#doolzip .compare .plain{min-height:44px}
+#doolzip .listsep{height:4px}
+#doolzip .keep{border:none;background:none;font-size:14px;color:var(--brand);min-height:44px}
+#doolzip .primary,#doolzip .panel button{min-height:44px}
+#doolzip .link{min-height:44px}
+#doolzip .stack{display:grid;gap:8px}
+#doolzip .home .tap .price{gap:5px}
+#doolzip .compare{grid-template-columns:1.6fr 1fr .7fr 1fr}
+#doolzip .logitem{display:grid;gap:4px;padding:13px 4px;border-bottom:1px solid var(--line)}
+#doolzip .logitem p{font-size:14px;color:var(--hint)}
+#doolzip .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+#doolzip .notice{font-size:14px;line-height:1.55;margin:7px 0;background:var(--cream);color:var(--amber);padding:10px 13px;border-radius:12px}
+@container(max-width:550px){
+ #doolzip .insight{padding:15px 14px}
+ #doolzip .insight .town{width:121px;height:121px;right:-2px;bottom:-13px}
+ #doolzip .insight h2{font-size:21px}
+ #doolzip .segments{gap:5px}
+ #doolzip .segments button{font-size:14px;padding:7px 10px}
+ #doolzip .conditions{font-size:13px}
+ #doolzip .branding{font-size:21px}
+ #doolzip .compare{font-size:14px;gap:4px}
+}
+@container(max-width:365px){
+ #doolzip .segments button{padding:7px 8px;gap:4px}
+ #doolzip .segments{gap:4px}
+ #doolzip .insight .town{width:102px;height:102px;bottom:-7px;right:-5px}
+ #doolzip .insight .stamp{font-size:12px}
+ #doolzip .conditions{gap:4px;font-size:12.5px}
+ #doolzip .insight .stats{font-size:13px}
+ #doolzip .price,#doolzip .price strong{font-size:21px}
+ #doolzip .tap{padding:14px 13px 10px}
+ #doolzip .compare{grid-template-columns:1.35fr 1fr .7fr .95fr;font-size:13px}
+}
+@container(max-width:310px){#doolzip .insight .town{display:none}#doolzip .segments button{padding:6px 7px;font-size:13px}#doolzip .segments button span{font-size:12px}}
+</style>
+<script>
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const lucideIconList={"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"building-2":[["path",{"d":"M10 12h4"}],["path",{"d":"M10 8h4"}],["path",{"d":"M14 21v-3a2 2 0 0 0-4 0v3"}],["path",{"d":"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"}],["path",{"d":"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"}]],"archive":[["rect",{"width":"20","height":"5","x":"2","y":"3","rx":"1"}],["path",{"d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"}],["path",{"d":"M10 12h4"}]],"heart":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}]],"columns-2":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2"}],["path",{"d":"M12 3v18"}]],"plus":[["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]],"pencil":[["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]],"chevron-right":[["path",{"d":"m9 18 6-6-6-6"}]],"chevron-left":[["path",{"d":"m15 18-6-6 6-6"}]],"chevron-down":[["path",{"d":"m6 9 6 6 6-6"}]],"refresh-cw":[["path",{"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],["path",{"d":"M21 3v5h-5"}],["path",{"d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"}],["path",{"d":"M8 16H3v5"}]],"settings-2":[["path",{"d":"M14 17H5"}],["path",{"d":"M19 7h-9"}],["circle",{"cx":"17","cy":"17","r":"3"}],["circle",{"cx":"7","cy":"7","r":"3"}]],"external-link":[["path",{"d":"M15 3h6v6"}],["path",{"d":"M10 14 21 3"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"}]],"house-heart":[["path",{"d":"M8.62 13.8A2.25 2.25 0 1 1 12 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]]};window.lucide={createIcons(){for(const el of document.querySelectorAll("i[data-lucide]")){const name=el.getAttribute("data-lucide"),shapes=lucideIconList[name];if(!shapes)continue;const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:17,height:17,fill:"none",stroke:"currentColor","stroke-width":1.9,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":true}))svg.setAttribute(k,v);for(const [tag,attrs] of shapes){let obj=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v);svg.appendChild(obj)}el.replaceWith(svg)}
+}};
+// Works offline in secure contexts. No network access, storage or logging.
+async function openSnapshot(envelope, accessCode) {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error('WebCrypto requires a secure browser context.');
+  const encoder = new TextEncoder();
+  const curve = { name: 'ECDH', namedCurve: 'P-256' };
+  function decode(value, expectedSize) {
+    if (typeof value !== 'string' || value.length > 22369643 ||
+        (expectedSize && value.length !== Math.ceil(expectedSize * 4 / 3)) ||
+        !/^[A-Za-z0-9_-]+$/.test(value)) throw Error();
+    const raw = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
+    if (expectedSize && raw.length !== expectedSize) throw Error();
+    // Reject alternate encodings of the same final bytes.
+    const tail = raw.length % 3;
+    if (tail && btoa(raw.slice(-tail)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_')
+        !== value.slice(-tail - 1)) throw Error();
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+  function publicJwk(jwk) {
+    if (jwk.kty !== 'EC' || jwk.crv !== 'P-256' || 'd' in jwk) throw Error();
+    decode(jwk.x, 32);
+    decode(jwk.y, 32);
+    return { kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y };
+  }
+  try {
+    const input = typeof envelope === 'string' ? JSON.parse(envelope) : envelope;
+    if (input.v !== 1 || typeof accessCode !== 'string') throw Error();
+    const d = accessCode.trim();
+    decode(d, 32);
+    const recipient = publicJwk(input.recipient);
+    const ephemeral = publicJwk(input.ephemeral);
+    const salt = decode(input.salt, 32);
+    const iv = decode(input.iv, 12);
+    const ciphertext = decode(input.ciphertext);
+    if (ciphertext.length < 17 || ciphertext.length > 16 * 1024 * 1024 + 16) throw Error();
+    const secret = await subtle.importKey('jwk', { ...recipient, d }, curve, false, ['deriveBits']);
+    const peer = await subtle.importKey('jwk', ephemeral, curve, false, []);
+    const shared = await subtle.deriveBits({ name: 'ECDH', public: peer }, secret, 256);
+    const source = await subtle.importKey('raw', shared, 'HKDF', false, ['deriveKey']);
+    const key = await subtle.deriveKey(
+      { name: 'HKDF', hash: 'SHA-256', salt, info: encoder.encode('home-snapshot/v1') },
+      source, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    const header = { v: 1, recipient, ephemeral, salt: input.salt, iv: input.iv };
+    const additionalData = encoder.encode(JSON.stringify(header));
+    const data = await subtle.decrypt({ name: 'AES-GCM', iv, additionalData, tagLength: 128 }, key, ciphertext);
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data));
+  } catch {
+    throw new Error('Invalid access code or damaged snapshot.');
+  }
+}
+
+
+function mount(payload, mobile){
+"use strict";
+const standalone=true;
+const root=document.getElementById("doolzip");
+const app=root.querySelector("#dz-main");
+const flash=root.querySelector("#dz-flash");
+const base=payload;
+function houseArt(n) {
+  n = Math.abs(Math.trunc(n) || 0) % 4;
+  const [sky, hill, sun, accent, side, glass, bush, tree, leaf] = [
+    'ffdfc8 f5bfa9 ff9772 c9644e e9ac8d 5b7279 315e57 5c9068 f4ad53',
+    'c6e5ff 91c3e1 ffd268 4077bf aac9e3 385e84 235962 499077 a8c962',
+    'c6efdf 8accb4 ffc965 318b84 9fcabd 30676b 215e56 56a172 b7d471',
+    'e2dcff b6abe4 ffab84 786db4 bfbbe1 545d88 374f71 5d8a89 e88e87'
+  ][n].split(' ');
+  const r = (x,y,w,h,c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#${c}"/>`;
+  const d = (path,c) => `<path d="${path}" fill="#${c}"/>`;
+  const dot = (x,y,a,c) => `<circle cx="${x}" cy="${y}" r="${a}" fill="#${c}"/>`;
+  const g = (t,z) => `<g transform="${t}">${z}</g>`;
+  const cloud = (x,y,s) => g(`translate(${x} ${y}) scale(${s})`,d('M0 6Q1 2 6 3C8 -3 16 -3 18 2Q24 1 25 6Z','fffdf3'));
+  function block(x,y,w,b,h,f,k,flip=0) {
+    const step = h/f, span=(w-4)/k;
+    let front=r(0,0,w,h,'fffaf0')+r(0,0,w,1.5,accent)+r(w-2,1.5,2,h,side);
+    let wall=r(-b,0,b,h,side)+r(-b,0,3,h,accent)+r(-b,0,b,1.5,accent);
+    for(let j=0;j<f;j++) {
+      const a=+(2+j*step).toFixed(1), tall=+(step*.54).toFixed(1);
+      wall+=r(-b+4,a,2,tall,glass);
+      for(let i=0;i<k;i++){
+        const u=+(2+span*i).toFixed(1), v=+(span-2).toFixed(1);
+        front+=r(u,a,v,tall,(i+j*3)%11===1?'ffd686':glass);
+        if(span>8) front+=r(u+v/2-.4,a,.8,tall,'fffaf0');
+      }
+      front+=r(1,a+tall,w-3,step*.16,side);
+    }
+    if(n===0||n===2)front+=r(w/2-1,1,2,h,accent);
+    const roof=r(3,-3,w*.38,4,'fffaf0')+r(1,-2,2,3,side);
+    return g(`translate(${x} ${y}) scale(${flip?-1:1} 1)`,g('skewY(-17)',wall)+g('skewY(6)',roof+front));
+  }
+  function plant(x,y,s,c) {
+    return g(`translate(${x} ${y}) scale(${s})`,dot(0,-12,7,c)+dot(0,-17,5,c)
+      +d('M-1 2L0 -15L1 -8L4 -11L1 -6V2Z',bush));
+  }
+  const [sx,sy]=[[25,23],[87,20],[21,25],[85,26]][n];
+  let z=r(0,0,112,112,sky)+dot(sx,sy,10,sun)+cloud(sx-19,sy+4,.74)+cloud(85-sx+8,13,1);
+  z+=d('M0 53Q13 42 25 49C51 62 61 22 84 40Q103 50 112 41V112H0Z',hill);
+  z+=d('M0 55C21 42 35 70 58 63Q97 49 112 61V112H0Z',tree);
+  const scene=[
+    [[71,40,35,9,50,5,4],[19,49,59,13,50,5,6]],
+    [[89,44,25,10,46,8,3],[16,31,23,10,64,12,3],[47,17,32,13,81,15,4]],
+    [[16,48,28,9,45,8,3],[96,22,31,11,76,15,4,1],[59,33,31,12,68,12,4,1]],
+    [[97,47,25,11,48,8,3,1],[32,22,26,11,74,12,3],[65,35,30,13,64,10,3,1]]
+  ][n];
+  for (const b of scene) z+=block(...b);
+  z+=d('M0 97Q33 91 77 96L112 91V112H0Z','a7c977');
+  z+=d('M41 112L66 96H72L60 112Z','fff1cb');
+  z+=plant(9,99,1.53,tree)+plant(23,100,1,leaf)+plant(90,98,1.15,tree)+plant(106,99,1.65,leaf);
+  z+=d('M0 98Q12 90 21 101Q33 96 45 112H0ZM68 112Q69 103 82 104Q92 93 102 100L112 94V112Z',bush);
+  z+=dot(5,109,8,tree)+dot(16,112,6,tree)+dot(98,113,10,tree)+dot(110,107,9,tree);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" aria-hidden="true" width="100%" height="100%">${z}</svg>`;
+}
+
+const rule=payload.filters;
+function isFit(r){
+ const n=String(r.area??'').trim().match(/^(\d+(?:\.\d+)?)\s*(?:㎡|m²|m2)?\s*[a-z]?$/i);
+ if(!n||r.dep==null||r.rent==null)return false;
+ return r.dep>=rule.dep[0]&&r.dep<=rule.dep[1]&&r.rent>=rule.rent[0]&&r.rent<=rule.rent[1]&&Number(n[1])>=rule.area[0]&&Number(n[1])<rule.area[1]&&(r.group!=='extra'||Number(r.units)>=rule.minUnits);
+}
+function available(r){return !r.archive&&!r.hidden&&!['게시 종료','계약 완료'].includes(r.state)&&!['게시 종료','계약 완료'].includes(r.check?.tag)}
+function current(r){return isFit(r)&&available(r)}
+function profile(r){
+ const station=[r.line,r.station,r.walk?'도보 약 '+r.walk+'분':''].filter(Boolean).join(' ');
+ const year=r.year?r.year+'년':'준공 미확인',units=r.units?num(r.units)+'세대':'규모 미확인';
+ const bath=r.bath?'욕실 '+r.bath+'개'+(r.bathRef==='매물'?'':'*'):'욕실 미확인';
+ return '<div class="dz-profile"><div class="dz-sta">'+esc(station||'인근 역 미확인')+'</div><div class="txt">'+esc([year,units,bath].join(' · '))+'</div></div>';
+}
+function transit(r){
+ 
+ const paths=Array.isArray(r.routes)?r.routes:null;
+ return profile(r)+'<div class="tiny">'+(r.bath&&r.bathRef!=='매물'?'* 같은 평형의 자료입니다. 해당 집의 욕실 수는 미확인입니다. ':'')+(r.rooms?'방 '+esc(r.rooms)+'개. ':'')+(r.walk?'도보 시간은 단지 기준 추정치입니다.':'')+'</div>'+
+ (paths?'<section class="panel"><h3>목적지별 지하철 경로</h3>'+rule.stations.map((to,i)=>'<div class="dz-route"><b>'+esc(to)+'</b><span>'+esc(paths[i]||'미확인')+'</span></div>').join('')+'<p class="tiny">역에서 역까지의 대표 경로입니다. 실제 출근 시간대 소요 시간은 다를 수 있습니다.</p></section>':'')+
+ '<div class="row">'+a(r.meta,'단지 정보')+a(r.bathUrl||(r.bathRef==='매물'?r.ad:''),'욕실 근거')+(r.ad?a(r.ad,'매물 광고'):'')+'</div>'
+}
+function contact(r){return r.ad?a(r.ad,'광고 열기'):nbtn(r)}
+function reason(r){
+ const out=[];
+ const area=parseFloat(r.area);
+ if(r.dep!=null&&(r.dep>rule.dep[1]||r.dep<rule.dep[0]))out.push('보증금');
+ if(r.rent!=null&&(r.rent>rule.rent[1]||r.rent<rule.rent[0]))out.push('월세');
+ if(area&&(area<rule.area[0]||area>=rule.area[1]))out.push('전용면적');
+ if(r.group==='extra'&&!(r.units>=rule.minUnits))out.push('세대수');
+ return out.length?out.join('·')+' 범위 밖':'조건 미확인';
+}
+function pickTag(r){
+ const q=r.check||{};
+ let label=q.tag==='광고 확인'?(r.source||'광고')+' 확인':q.tag==='확인 불가'?'현재 미확인':q.tag;
+ if(r.state==='게시 중')label='직접 확인';if(!available(r)&&!r.archive)label=['게시 종료','계약 완료'].includes(r.state)?r.state:q.tag;
+ return '<div class="strip">'+(isFit(r)?tag(r.group==='extra'?'교통 후보':r.group==='watch'?'관심단지':'직접 저장',r.group==='extra'?'ok':''):tag(reason(r),'warn'))+(label?tag(label,/가격|기록|캡처|미확인/.test(label)?'warn':''):'')+(q.date?'<span class="tiny">'+esc(short(q.date))+'</span>':'')+'</div>'
+}
+function isEvent(r){
+ const when=r.eventDate||r.check?.date||'';
+ return current(r)&&['신규','재등록'].includes(r.event||r.check?.tag)&&when===(state.modelContent.scanDate||now());
+}
+function priority(r){return isEvent(r)?0:r.check?.tag==='광고 확인'||r.state==='게시 중'?1:2}
+function visible(){
+ return rows().filter(r=>filter==='arch'?r.archive||!available(r):filter==='all'?!r.archive&&available(r):current(r)&&(filter==='fit'||filter==='like'&&r.like||filter==='new'&&isEvent(r)||filter===r.group))
+ .sort((a,b)=>sort==='default'?priority(a)-priority(b):sort==='year'?(b.year||0)-(a.year||0):sort==='area'?parseFloat(a.area)-parseFloat(b.area):(a[sort]??Infinity)-(b[sort]??Infinity));
+}
+function report(r){
+ const t=r.check?.tag;
+ if(!available(r))return r.archive?'보관':r.state==='계약 완료'?'계약 완료':'게시 종료';
+ if(r.state==='게시 중')return '직접 확인';
+ if(t==='광고 확인')return (r.source||'광고')+' 확인';
+ if(['가격 차이','가격 변동','재등록 후보','검색 기록','캡처 기준'].includes(t))return t;
+ return '재확인';
+}
+function tile(r){
+ const area=String(r.area||'').replace(/[a-z]$/i,''),status=report(r),tp=isEvent(r)?tag(r.event||r.check.tag,'fresh'):'';
+ const color={'1':'#225398','2':'#08794c','3':'#b94b0c','4':'#0175a9','5':'#8650b9','6':'#8f511d','7':'#657219','8':'#aa2161','9':'#86642f'};
+ const pill=(r.line||'').split('·').map(x=>'<span style="background:'+(color[x[0]]||'#55677d')+'">'+esc(/^\d+$/.test(x)?x+'호선':x)+'</span>').join('');
+ const specs=[area?'전용 '+area+'㎡':'',r.floor,r.dir,r.bath?'욕실 '+r.bath+(r.bathRef==='매물'?'':'*'):'욕실 미확인'].filter(Boolean);
+ const info='<span class="statusline">'+tp+tag(status,priority(r)===2&&available(r)?'warn':'ok')+'<span class="tiny">'+esc(r.place||'')+'</span></span>'+
+ '<span class="name">'+esc(r.name)+' <b>'+esc(r.dong||'')+'</b></span>'+
+ '<span class="price"><span>'+won(r.dep)+'</span><em>/</em><strong>'+(r.rent==null?'미입력':num(r.rent))+'만</strong></span>'+
+ '<span class="spec">'+specs.map(esc).join('<i></i>')+'</span>'+
+ '<span class="rail">'+pill+esc(r.station||'인근 역 미확인')+' <small>'+esc(r.walk?'도보 약 '+r.walk+'분':'')+'</small></span>';
+ return '<article class="home" data-id="'+r.id+'">'+like(r)+btn('detail',info,'tap','aria-label="'+esc(caption(r)+' 상세 보기')+'"')+
+ '<div class="endline">'+a(r.ad||nhref(r),(r.ad?'광고 보기':nlabel(r))+' '+icon('external-link'),'out')+btn('detail',(r.notes?.length?'메모 '+r.notes.length+' · ':'')+'상세 보기 '+icon('chevron-right'),'plain')+'</div></article>';
+}
+function dock(){
+ const cur=mode==='list'?(filter==='like'?'like':filter==='arch'?'arch':'fit'):mode;
+ return '<nav class="dock" aria-label="우리집 메뉴">'+[['fit','house','매물'],['like','heart','찜'],['compare','columns-2','비교'],['watch','building-2','단지'],['arch','archive','보관']].map(([key,ic,n])=>btn('tab',icon(ic)+n,cur===key?'active':'','data-key="'+key+'"'+(cur===key?' aria-current="page"':''))).join('')+'</nav>';
+}
+function listHTML(){
+ const active=rows().filter(current),list=visible(), cnt=k=>active.filter(r=>r.group===k).length, nw=active.filter(isEvent).length;
+ const data=state.modelContent,stamp=short(data.scanDate||'').replace('.','월 ')+'일';
+ const heading=filter==='like'?'찜한 매물':filter==='arch'?'보관한 매물':filter==='new'?'신규·재등록':filter==='watch'?'관심단지':filter==='extra'?'교통 후보':'전체 후보';
+ const picked=['arch','like'].includes(filter);
+ const tabs=[['fit','전체',active.length],['watch','관심',cnt('watch')],['extra','교통',cnt('extra')],['new','신규',nw]];
+ return '<div class="apphead"><div class="branding"><span class="logo">'+icon('house')+'</span>우리집 후보</div><div class="actions">'+
+ (standalone?btn('refresh',icon('refresh-cw'),'plain','aria-label="새로고침"')+btn('setting',icon('settings-2'),'plain','aria-label="설치 및 설정"'):btn('add',icon('plus'),'primary','aria-label="매물 추가"'))+'</div></div>'+
+ (!picked?'<div class="insight"><div class="stamp"><span class="dot"></span>'+esc(stamp)+' 점검 · '+esc(rule.schedule)+'</div><h2>월세 후보 <b>'+active.length+'건</b></h2><div class="stats">'+(nw?'신규·재등록 '+nw+'건 · ':'')+'관심단지 '+cnt('watch')+'건 · 교통 후보 '+cnt('extra')+'건</div><div class="town" aria-hidden="true">'+houseArt(2)+'</div></div>'+
+ '<div class="conditions"><span>보증금 <b>'+rule.dep.map(n=>Number(n)/10000).join('~')+'억</b></span><span>월세 <b>'+esc(rule.rent.join('~'))+'만</b></span><span>전용 <b>'+esc(rule.area.join('~'))+'㎡ 미만</b></span></div>':'')+
+ (standalone&&mobile.notice?'<div class="notice">'+esc(mobile.notice)+'</div>':'')+
+ (!standalone?dock():'')+
+ (!picked?'<div class="segments">'+tabs.map(([key,n,total])=>btn('filter',n+' <span>'+total+'</span>',filter===key?'active':'','data-key="'+key+'" aria-pressed="'+(key===filter)+'"')).join('')+'</div>':'')+
+ '<div class="tools"><strong>'+heading+' '+list.length+'</strong><div class="sortbox"><select class="sort" id="dz-sort" aria-label="정렬 방식">'+[['default','신규·확인 순'],['dep','보증금 낮은 순'],['rent','월세 낮은 순'],['walk','역 가까운 순'],['year','최근 준공 순'],['area','면적 작은 순']].map(([k,n])=>'<option value="'+k+'" '+(sort===k?'selected':'')+'>'+n+'</option>').join('')+'</select>'+icon('chevron-down')+'</div></div>'+
+ (filter==='arch'?'<p class="sub">게시가 끝난 매물과 직접 보관한 기록입니다.</p>':filter==='like'&&standalone?'<p class="sub">이 기기에 저장한 찜입니다.</p>':'')+
+ '<div class="homes">'+(list.map(tile).join('')||'<div class="empty">'+(filter==='like'?'마음에 드는 집의 하트를 눌러보세요.':filter==='new'?'이번 점검에서 새로 확인된 매물이 없습니다.':filter==='arch'?'보관한 매물이 없습니다.':'해당하는 매물이 없습니다.')+'</div>')+'</div>'+
+ '<div class="foot">* 같은 평형 기준의 욕실 수입니다. 캡처·검색 기록은 현재 게시 여부를 다시 확인해야 합니다.</div>';
+}
+function watchMobile(){
+ const w=state.modelContent.watch||[];
+ return header('관심단지 '+w.length+'곳')+'<p class="sub">단지를 누르면 네이버 부동산에서 열립니다.</p>'+w.map(x=>{let url=nav(x.url);return (url?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'"':'<div')+' class="watchlink"><span>'+esc(x.name)+'</span>'+(url?'<strong>네이버 '+icon('external-link')+'</strong></a>':'</div>')}).join('')+'<div class="helper">'+a(state.modelContent.page,'공유 페이지에서 단지 수정')+'</div>';
+}
+function settingsUI(){
+ return header('설치 및 설정')+'<div class="helper"><h3>아이폰 홈 화면에 추가</h3><p>Safari에서 공유 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 선택하세요. <b>웹 앱으로 열기</b>를 켜고 추가하세요.</p><p>앱에서 처음 열 때 열람 코드를 다시 입력할 수 있습니다.</p>'+btn('shareapp','설치 주소 공유')+btn('copycode','열람 코드 복사')+'<div class="tiny">코드를 아는 사람은 매물 목록을 열 수 있습니다.</div></div><div class="helper"><h3>두 사람이 함께 쓰는 기록</h3><p>매물 목록은 마지막 점검 결과를 불러옵니다. 이 앱의 찜과 개인 메모는 기기에 저장됩니다. 공동 메모와 단지 수정은 편집 권한이 있는 공유 페이지에서 이용하세요.</p>'+a(state.modelContent.page,'공유 페이지 열기')+btn('lock','이 기기에서 잠그기','danger')+'</div>'
+}
+
+let watchBase='',previousY=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const short=d=>d?String(d).slice(5).replace('-','.'):'';
+const num=x=>Number(x).toLocaleString('ko-KR',{maximumFractionDigits:2});
+function won(x){if(x==null||x==='')return '미입력';return (x>=10000?Math.floor(x/10000)+'억':'')+(x%10000?((x>=10000?' ':'')+num(x%10000)):(x<10000?'0':''))}
+const price=(r)=>won(r.dep)+(r.rent===0?' 전세':' / '+(r.rent==null?'미입력':num(r.rent)));
+const detail=(r)=>[r.area?'전용 '+r.area+'㎡':'',r.floor,r.dir].filter(Boolean).join(' · ');
+const caption=r=>(r.name+' '+(r.dong||'')).trim();
+const icon=(n)=>'<i data-lucide="'+n+'" aria-hidden="true"></i>';
+const btn=(a,t,c='',more='')=>'<button type="button" class="cursor-interaction '+c+'" data-do="'+a+'" '+more+'>'+t+'</button>';
+const a=(url,t,cl='link')=>{try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return '';return '<a class="'+cl+'" rel="noreferrer noopener" target="_blank" href="'+esc(u.href)+'">'+t+'</a>'}catch(e){return ''}};
+function nav(s){
+ s=String(s||'').trim();
+ if(/^\d{6,14}$/.test(s))return 'https://fin.land.naver.com/articles/'+s;
+ const url=s.match(/https?:\/\/[^\s<>"']+/i)?.[0]?.replace(/[),.，。]+$/,'');
+ if(!url)return '';
+ try{
+  let u=new URL(url);
+  if(!/^(?:(?:fin|new|m|m2|isale|m\.new)\.)?land\.naver\.com$|^(?:naver\.me|(?:m\.)?naver\.com|naver\.com|naver\.link|fin\.naver\.com|m\.naver\.me|new-m\.land\.naver\.com|realty\.naver\.com|m\.realty\.naver\.com|m\.pay\.naver\.com|map\.naver\.com|me2\.do|naver\.short\.gy|(?:m\.)?land\.naver\.me)$/i.test(u.hostname)||u.port||u.username||u.password)return '';
+  u.protocol='https:';
+  const no=u.searchParams.get('articleNo')||u.searchParams.get('articleId')||u.pathname.match(/\/(?:articles?|article\/info)\/(\d{6,14})(?:\/|$)/)?.[1];
+  if(no&&/^\d{6,14}$/.test(no))return 'https://fin.land.naver.com/articles/'+no;
+  for(const k of [...u.searchParams.keys()])if(/^utm_|^tracking/.test(k))u.searchParams.delete(k);
+  return u.href;
+ }catch{return ''}
+}
+const cLink=r=>/^\d+$/.test(r.complex||'')?'https://new.land.naver.com/complexes/'+r.complex:'';
+const nhref=r=>nav(r.url)||cLink(r)||'https://land.naver.com/';
+const nlabel=r=>nav(r.url)?(/\/complexes\/\d+/.test(r.url)?'단지 보기':'링크 열기'):cLink(r)?'단지 보기':'부동산 열기';
+const nbtn=r=>a(nhref(r),'<span class="n">N</span>'+nlabel(r));
+const nocopy='이 기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.';
+let state=base, mode='list', filter='fit', sort='default', id='', rate=0, busy=false, draftStart='', back='list', messageTimer,locked=false;
+const rows=()=>state.modelContent.rows;
+const pick=()=>rows().find(r=>r.id===id);
+const states=['미확인','게시 중','게시 종료','재등장','계약 완료'];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const valid=x=>x?.modelContent?.version===1&&Array.isArray(x?.modelContent?.rows)&&x.modelContent.rows.every(r=>r&&/^[a-z0-9_-]{1,40}$/i.test(r.id)&&typeof r.name==='string'&&(!r.notes||Array.isArray(r.notes))&&(!r.history||Array.isArray(r.history)));
+function notify(t,err=false){clearTimeout(messageTimer);flash.className=err?'error':'';flash.textContent=t;if(!err)messageTimer=setTimeout(()=>flash.textContent='',2400)}
+function incoming(incoming,first=false){
+ if(!incoming||!Object.keys(incoming).length)return;
+ if(!valid(incoming)){locked=true;notify('저장된 형식을 읽지 못했어요. 페이지를 새로고침해 주세요.',true);return}
+ if(JSON.stringify(state)===JSON.stringify(incoming))return;
+ let old=pick();
+ state=clone(incoming);
+ if(first)return;
+ if(mode==='edit'||mode==='add'||mode==='watch'||app.querySelector('textarea[name=note]')?.value?.trim()){
+   if(old&&JSON.stringify(old)!==JSON.stringify(pick()))notify('같은 매물에 새 내용이 있어요. 입력 내용을 복사하고 다시 열어 주세요.',true);
+   return;
+ }
+ if(mode==='detail'&&!pick())mode='list';
+ render();
+}
+incoming(mobile?.widgetState,true);
+mobile.change=(data)=>{if(app.querySelector('textarea[name=note]')?.value?.trim())return false;Object.assign(rule,data.filters);incoming(data);return true};
+async function commit(change,where,text){
+ if(busy||locked)return;
+ if(typeof mobile?.setWidgetState!=='function'){notify(nocopy,true);return}
+ const current=mobile.widgetState;
+ if(valid(current)&&Number(current.modelContent.rev||0)>Number(state.modelContent.rev||0))incoming(current,true);
+ const draft=clone(state);
+ try{
+  change(draft.modelContent.rows,draft.modelContent);
+  draft.modelContent.rev=(Number(draft.modelContent.rev)||0)+1;
+  draft.modelContent.updated=Date.now();
+  if(new TextEncoder().encode(JSON.stringify(draft)).length>2000000)throw Error('저장 공간이 부족합니다. 보관함의 불필요한 매물을 지운 뒤 다시 저장해 주세요.');
+  busy=true;
+  const prev=state;
+  app.setAttribute('aria-busy','true');
+  await mobile.setWidgetState(draft);
+  if(state!==prev&&JSON.stringify(state)!==JSON.stringify(draft)&&state.modelContent.updated!==draft.modelContent.updated)throw Error('동시에 수정된 내용이 있어요. 다시 열어 확인해 주세요.');
+  state=draft;mode=where;render();notify(text||'목록에 저장했어요.');
+ }catch(e){notify(e?.message?.includes('저장')||e?.message?.includes('수정')?e.message:nocopy,true)}
+ finally{busy=false;app.removeAttribute('aria-busy')}
+}
+function update(f,target=mode,msg){
+ const selected=id;
+ return commit(list=>{let row=list.find(i=>i.id===selected);if(!row)throw Error('매물이 수정됐어요. 다시 열어 주세요.');f(row)},target,msg);
+}
+function log(r,t){r.history=[[now(),t],...(r.history||[])].slice(0,8)}
+function like(r){return btn('like',icon('heart'),'plain heart '+(r.like?'liked':''),'aria-label="'+esc(caption(r))+' 찜" aria-pressed="'+!!r.like+'"')}
+const title=r=>'<div><div class="place">'+esc(r.place||'지역 미입력')+'</div><div class="name">'+esc(r.name)+' <b>'+esc(r.dong)+'</b></div></div>';
+const tag=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>';
+function tags(r){
+ const h=r.check||{}, word=r.state==='미확인'?'네이버 미확인':r.state;
+ return '<div class="strip">'+tag(word,['재등장','게시 중'].includes(r.state)?'ok':'')+(h.tag?tag(h.tag==='확인 불가'?'일치 광고 못 찾음':h.tag,['가격 차이','재등록 후보','가격 변동'].includes(h.tag)?'warn':h.tag==='유사 광고'?'ok':''):'')+(h.date?'<span class="tiny">'+esc(short(h.date))+' 대조</span>':'')+'</div>'
+}
+function summary(r){
+ const amount=r.rent===0?'<strong>전세</strong>':'<em>/</em><strong>'+(r.rent==null?'미입력':num(r.rent))+'</strong>';
+ return '<div class="summary"><div class="art">'+houseArt(r.art)+'</div><div class="facts"><div class="price"><span>'+won(r.dep)+'</span>'+amount+'</div><p>'+esc([r.area?'전용 '+String(r.area).replace(/[a-z]$/i,'')+'㎡':'',r.supply?'공급 '+String(r.supply).replace(/[a-z]$/i,'')+'㎡'+((String(r.supply).match(/[a-z]$/i)||String(r.area).match(/[a-z]$/i))?' '+(String(r.supply).match(/[a-z]$/i)||String(r.area).match(/[a-z]$/i))[0]+'형':''):''].filter(Boolean).join(' · '))+'</p><p>'+esc([r.floor,r.dir].filter(Boolean).join(' · ')||'세부 조건 미입력')+'</p></div></div>'
+}
+function header(title,action='list'){return '<div class="top"><div class="title">'+esc(title)+'</div>'+btn(action,icon('chevron-left')+(action==='list'?'목록':'돌아가기'),'plain')+'</div>'}
+function view(r){
+ const q=r.check||{};
+ return header('매물 상세',back)+'<article data-id="'+r.id+'" class="box"><div class="homehead">'+title(r)+like(r)+'</div>'+summary(r)+pickTag(r)+transit(r)+
+ '<div class="tiny">'+esc([r.stamp,r.agent,r.source].filter(Boolean).join(' · '))+'</div><div class="row">'+nbtn(r)+(r.url&&cLink(r)?a(cLink(r),'단지 보기'):'')+'</div>'+
+ '<div class="panel"><h3>게시 상태와 공개 광고</h3>'+tags(r)+(q.text?'<div class="pale">'+esc(q.text)+'</div>':'')+
+ '<div class="row">'+(q.url?a(q.url,'비교 광고 열기'):'')+(r.seen?'<span class="tiny">'+esc(r.seen)+' 직접 기록</span>':'')+'</div>'+
+ '</div>'+
+ '<div class="panel"><h3>개인 메모</h3>'+(r.notes||[]).map((n,i)=>'<div class="note"><div class="between"><span class="tiny">'+esc(n[0])+'</span>'+btn('erase','삭제','plain','data-i="'+i+'"')+'</div><div>'+esc(n[1])+'</div></div>').join('')+
+ '<form id="dz-memo" class="slot"><textarea name="note" rows="2" maxlength="350" required aria-label="공유 메모" placeholder="입주일, 집을 보고 느낀 점, 중개사 답변 등"></textarea><div class="between"><span class="tiny">이 기기에만 저장됩니다.</span><button class="primary" type="submit">메모 추가</button></div></form></div>'+
+ (r.history?.length?'<div class="panel"><h3>최근 변경 기록</h3><div class="history">'+r.history.map(([d,v])=>'<div><span class="tiny">'+esc(d)+'</span>　'+esc(v)+'</div>').join('')+'</div></div>':'')+
+ '<div class="panel">'+a(state.modelContent.page,'함께 쓰는 메모 열기')+'<p class="tiny">공유 페이지의 해당 매물 상세에서 함께 메모할 수 있습니다.</p></div></article>'
+}
+function compare(){
+ const list=['arch','all'].includes(filter)?rows().filter(current):visible();
+ return header('비용 비교')+'<label>보증금에 적용할 연이율 (%)<input type="number" step="0.1" min="0" max="100" id="dz-rate" value="'+rate+'"></label><div class="txt">환산 월비용은 월세에 보증금 전체의 한 달 이자를 더한 값입니다. 관리비는 제외합니다.</div><div class="foot">단위 만원</div><div class="compare head"><span>매물</span><span>보증금</span><span>월세</span><span>환산 월비용</span></div>'+
+ (list.map(r=>'<div class="compare" data-id="'+r.id+'">'+btn('detail',esc(r.name)+'<div class="tiny">'+esc(r.dong)+'</div>','plain')+'<span>'+(r.dep==null?'—':num(r.dep))+'</span><span>'+(r.rent==null?'—':num(r.rent))+'</span><span class="total"></span></div>').join('')||'<p class="empty">이 목록에 비교할 후보가 없습니다.</p>')
+}
+function totals(){
+ for(const x of app.querySelectorAll('.compare[data-id]')){
+  const r=rows().find(y=>y.id===x.dataset.id);
+  x.querySelector('.total').textContent=rate===null||r.dep==null||r.rent==null?'—':num(Math.round((r.rent+r.dep*rate/1200)*10)/10);
+ }
+}
+function render(){
+ const r=pick();if(!r&&['detail','edit'].includes(mode))mode='list';
+ app.innerHTML=mode==='setting'?settingsUI():mode==='watch'?watchMobile():mode==='list'?listHTML():mode==='compare'?compare():mode==='detail'?view(r):listHTML();
+ if(standalone)app.insertAdjacentHTML('beforeend',dock());else if(mode!=='list')app.insertAdjacentHTML('afterbegin',dock()); if(mode==='compare')totals();
+ if(window.lucide?.createIcons)window.lucide.createIcons({attrs:{width:16,height:16}});
+ else for(const i of app.querySelectorAll('i[data-lucide]')){i.textContent=({'heart':i.closest('.liked')?'♥':'♡','plus':'+','columns-2':'','chevron-right':'','chevron-left':'','pencil':''})[i.dataset.lucide]||'';i.style.fontStyle='normal'}
+}
+app.addEventListener('change',e=>{if(e.target.id==='dz-sort'){sort=e.target.value;render()}});
+app.addEventListener('input',e=>{if(e.target.id==='dz-rate'){rate=e.target.checkValidity()?Number(e.target.value):null;totals()}});
+app.addEventListener('submit',e=>{
+ e.preventDefault();if(busy||locked)return;
+ 
+ 
+ const note=e.target.elements.note.value.trim();
+ if(note)update(r=>{r.notes=[[now(),note],...(r.notes||[])]},'detail','메모를 저장했어요.');
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-do]');if(!b||busy)return;
+ const act=b.dataset.do, box=b.closest('[data-id]');if(box)id=box.dataset.id;
+ const r=pick();
+ flash.textContent='';
+ if(act==='tab'){
+  const page=b.dataset.key; if(['fit','like','arch'].includes(page)){mode='list';filter=page}else{mode=page;if(mode==='compare'&&['arch','all'].includes(filter))filter='fit'}render();if(standalone)window.scrollTo(0,0);return
+ }
+ if(standalone&&['shareapp','copycode','refresh','lock'].includes(act))return mobile.action(act,notify);
+ 
+ if(act==='like')return update(r=>{r.like=!r.like},mode,r.like?'찜을 해제했어요.':'이 기기에 찜했어요.');
+ if(act==='archive')return update(r=>{r.archive=!r.archive;filter=r.archive?'arch':'all'},'list',r.archive?'후보로 복원했어요.':'보관했어요. 일일 대조에서 제외됩니다.');
+ if(act==='mark'){
+  const v=app.querySelector('#dz-state').value;
+  return update(r=>{log(r,'직접 확인 · '+r.state+' → '+v);r.state=v;r.seen=now();if(v==='재등장'||v==='게시 중'){delete r.hidden;if(['게시 종료','계약 완료'].includes(r.check?.tag))delete r.check;if(v==='재등장'){r.event='재등록';r.eventDate=now()}}},'detail','확인 내용을 기록했어요.');
+ }
+ if(['erase','remove'].includes(act)){
+  const rm=act==='remove';
+  let anchor=rm?app.querySelector('#dz-confirm'):b.closest('.between');
+  anchor.innerHTML='<span>'+(rm?'이 매물과 기록을 모두 삭제할까요?':'메모를 삭제할까요?')+'</span> '+btn('detail','취소','plain')+btn(rm?'destroy':'drop','삭제','danger','data-i="'+(Number(b.dataset.i)||0)+'"');
+  return;
+ }
+ if(act==='drop')return update(r=>r.notes.splice(Number(b.dataset.i),1),'detail','메모를 지웠어요.');
+ if(act==='destroy'&&r.archive)return commit(list=>{const i=list.findIndex(x=>x.id===id&&x.archive);if(i>=0)list.splice(i,1)},'list','보관함에서 삭제했어요.');
+ if(act==='filter'){filter=b.dataset.key;mode='list'}
+ else{
+  if(act==='detail'&&['list','compare'].includes(mode)){back=mode;previousY=window.scrollY||0;}
+  if(act==='add')id='';
+  mode=act;
+ }
+ render(); if(standalone&&act!=='filter')window.scrollTo(0,act==='list'||act==='compare'?previousY:0);
+});
+render();
+
+}
+</script>
+<script>
+const gate=document.querySelector('#gate'),form=document.querySelector('#unlock'),pass=document.querySelector('#pass'),err=document.querySelector('#err'),panel=document.querySelector('#doolzip');
+const prefix='woorijip:v1:',read=k=>{try{return localStorage.getItem(prefix+k)}catch{return null}},write=(k,v)=>{try{localStorage.setItem(prefix+k,v);return true}catch{return false}};
+const mobile={notice:'',widgetState:null,async setWidgetState(next){
+ const local=JSON.parse(read('mine')||'{}');
+ for(const r of next.modelContent.rows)local[r.id]={like:!!r.like,notes:r.notes||[]};
+ if(!write('mine',JSON.stringify(local)))throw Error('저장할 수 없습니다. 브라우저 설정을 확인해 주세요.');
+ this.widgetState=next;
+},async action(act,note){
+ if(act==='lock'){localStorage.removeItem(prefix+'key');location.reload();return}
+ if(act==='refresh'){await refresh(true);return}
+ if(act==='shareapp'){const url=new URL('./',location.href).href;try{if(navigator.share){await navigator.share({title:'우리집 후보',url});return}await navigator.clipboard.writeText(url);note('설치 주소를 복사했습니다.')}catch(e){if(e.name!=='AbortError')prompt('설치 주소를 복사하세요.',url)}return}
+ if(act==='copycode'){try{await navigator.clipboard.writeText(key);note('열람 코드를 복사했습니다.')}catch{prompt('열람 코드를 복사하세요.',key)}}
+}};
+let key='',snapshot,loading=false;
+function materialize(payload){
+ const obj=structuredClone(payload),mine=JSON.parse(read('mine')||'{}');
+ for(const r of obj.modelContent.rows){const edit=mine[r.id];r.like=!!edit?.like;r.notes=Array.isArray(edit?.notes)?edit.notes:[]}
+ return obj;
+}
+async function latest(){
+ const c=new AbortController(),timeout=setTimeout(()=>c.abort(),10000);
+ try{const res=await fetch('./listings.json',{cache:'no-store',signal:c.signal,credentials:'omit'});if(!res.ok)throw Error();return await res.text()}finally{clearTimeout(timeout)}
+}
+async function load(code,manual=false){
+ const old=read('cache');let raw,notice='',data;
+ try{raw=await latest()}catch{raw=old;notice='연결이 지연되어 이 기기에 저장된 지난 목록을 표시합니다.'}
+ if(!raw)throw Error('network');
+ try{data=await openSnapshot(raw,code)}catch{
+ if(!old||raw===old)throw Error('code');
+ data=await openSnapshot(old,code);raw=old;notice='새 목록을 확인하지 못해 마지막으로 열었던 목록을 표시합니다.'}
+ if(!Array.isArray(data?.modelContent?.rows)||!data.filters?.stations)throw Error('format');
+ if(snapshot&&(data.modelContent.rev||0)<snapshot.modelContent.rev){data=snapshot;notice='가장 최근 목록을 유지합니다.'}
+ else write('cache',raw);
+ const initial=!snapshot;
+ if(!write('key',code))notice='열람 코드를 저장하지 못했습니다. 다시 열 때 코드가 필요합니다.';
+ key=code;snapshot=data;mobile.notice=notice;
+ if(initial){
+ pass.value='';gate.hidden=true;panel.hidden=false;mobile.widgetState=materialize(data);mount(mobile.widgetState,mobile);
+ }else{
+ const update=materialize(data);update.refreshAt=Date.now();mobile.widgetState=update;
+ const ok=mobile.change(update);
+ if(manual){const f=document.querySelector('#dz-flash');f.textContent=ok?(notice||'최신 목록을 불러왔어요.'):'메모를 마치고 새로고침하세요.';setTimeout(()=>f.textContent='',2300)}
+ }
+}
+async function refresh(manual){
+ if(loading||!key||document.querySelector('textarea[name="note"]')?.value?.trim())return;
+ loading=true;try{await load(key,manual)}catch{const f=document.querySelector('#dz-flash');f.textContent='새 목록을 가져오지 못했습니다. 기존 목록을 유지합니다.';setTimeout(()=>f.textContent='',3600)}finally{loading=false}
+}
+async function unlock(c){
+ if(loading)return;
+ loading=true;err.textContent='목록 확인 중…';form.querySelector('button').disabled=true;
+ try{await load(c.trim());err.textContent=''}catch(e){gate.hidden=false;panel.hidden=true;key='';snapshot=null;err.textContent=e.message==='network'?'처음 열 때는 인터넷 연결이 필요합니다. 잠시 뒤 다시 시도해 주세요.':'열람 코드와 네트워크를 확인해 주세요.'}
+ finally{loading=false;form.querySelector('button').disabled=false}
+}
+form.addEventListener('submit',e=>{e.preventDefault();unlock(pass.value)});
+if(read('key'))unlock(read('key'));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+window.addEventListener('online',()=>refresh(false));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh(false)});
+setInterval(()=>{if(!document.hidden)refresh(false)},15*60*1000);
+</script></body></html>
