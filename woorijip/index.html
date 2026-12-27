@@ -22,14 +22,122 @@ body #dz-flash:not(:empty){position:fixed;z-index:20;bottom:calc(83px + env(safe
 #gate input,#gate button{display:block;font:inherit;box-sizing:border-box;padding:14px 15px;border:1px solid light-dark(#d7dfe7,#56606c);border-radius:14px;width:100%;margin:8px 0 12px}
 #gate button{background:#006d5a;color:white;font-weight:650;border-color:#006d5a;min-height:52px;cursor:pointer}
 #gate #err{font-size:14px;color:light-dark(#a53b18,#ffc998);margin-bottom:11px}
-#gate details{padding-top:14px;border-top:1px solid light-dark(#d7dfe7,#56606c);margin-top:24px;font-size:15px}
-#gate summary{font-weight:600;cursor:pointer}
+[data-install-guide][hidden],[data-install-now][hidden],[data-copy-address][hidden],[data-install-msg]:empty,[data-install-done]:empty{display:none!important}
+[data-install-guide]{
+ --ig-hair:light-dark(#d9e1e8,#39485a);--ig-dim:light-dark(#475b71,#bdcbda);
+ --ig-ink:light-dark(#076a5b,#8ee4d0);--ig-fill:light-dark(#e3f5ee,#1c4039);
+ font-size:15px;word-break:keep-all;overflow-wrap:anywhere;
+}
+#gate [data-install-guide]{margin-top:22px}
+#gate [data-install-guide],#doolzip [data-install-guide]{border:1px solid var(--ig-hair);background:light-dark(#fff,#1c2935);border-radius:18px;padding:3px 16px}
+#doolzip [data-install-guide]{margin-top:12px}
+[data-install-guide] details+details{border-top:1px solid var(--ig-hair)}
+[data-install-guide] summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;min-height:52px;line-height:1.35;font-size:16px;font-weight:650}
+[data-install-guide] summary::-webkit-details-marker{display:none}
+[data-install-guide] summary::after{content:"";margin:0 4px 4px auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);width:7px;height:7px;opacity:.7}
+[data-install-guide] details[open] summary::after{margin-top:7px;transform:rotate(225deg)}
+[data-install-guide] summary::before{content:"";border:1.7px solid currentColor;background:linear-gradient(currentColor,currentColor) center calc(100% - 2px)/5px 1.8px no-repeat;border-radius:4px;width:13px;height:20px;box-sizing:content-box}
+[data-install-guide] details[open] summary{color:var(--ig-ink)}
+#gate [data-install-guide] p,#doolzip [data-install-guide] p{font-size:15px;line-height:1.6;margin:0 0 11px;color:var(--ig-dim)}
+[data-install-guide] b{color:light-dark(#182940,#e8eef6)}
+#gate [data-install-guide] .minor,#doolzip [data-install-guide] .minor,[data-install-msg],[data-install-done]{font-size:14px;color:var(--ig-dim);margin:0 0 12px}
+#gate [data-install-now],#doolzip [data-install-now],#gate [data-copy-address],#doolzip [data-copy-address]{display:block;border:0;width:100%;min-height:46px;line-height:1.3;border-radius:13px;padding:12px 9px;margin:10px 0 5px;cursor:pointer;font-size:16px;font-weight:650;letter-spacing:-.03em;background:var(--ig-fill);color:var(--ig-ink)}
+#gate [data-copy-address],#doolzip [data-copy-address]{font-size:14px;padding:8px 0;background:transparent;min-height:44px;margin:-7px 0 7px;text-decoration:underline;text-underline-offset:4px}
+[data-install-msg]:not(:empty){display:block;margin:12px 0}
+[data-install-done]:not(:empty){display:block;color:light-dark(#076a5b,#8ee4d0);margin:12px 0;font-size:15px}
+@media (max-height:780px){#gate{margin-top:14px}#gate img{width:62px;height:62px;border-radius:18px}#gate h1{margin-top:7px;font-size:25px}}
+@media (max-width:360px){#gate{padding:0 2px}#gate [data-install-guide],#doolzip [data-install-guide]{padding-inline:12px}}
 button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-</style></head><body>
+</style><script>
+const appInstall=(()=>{
+ const mm=window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen), (display-mode: window-controls-overlay)');
+ const asApp=()=>mm.matches||navigator.standalone===true;
+ const ua=navigator.userAgent;
+ const isApple=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const android=/Android/i.test(ua)||navigator.userAgentData?.platform==='Android';
+ const external=!/Chrome\//.test(ua)||/; wv\)|WebView|KAKAOTALK|NAVER\(|FBAN|FBAV|Instagram|Line\/|SamsungBrowser|EdgA|OPR\//i.test(ua);
+ let request=null, installed=false, busy=false, msg='';
+ function update(){
+   const hide=asApp()||installed;
+   for(const guide of document.querySelectorAll('[data-install-guide]')){
+     guide.hidden=hide;
+     const button=guide.querySelector('[data-install-now]');
+     button.hidden=hide||!request||busy;
+     button.disabled=button.hidden;
+     guide.querySelector('[data-install-msg]').textContent=msg;
+     guide.querySelector('[data-external]').hidden=!!request||(!external&&android);
+   }
+   for(const target of document.querySelectorAll('[data-install-done]'))target.textContent=installed&&!asApp()?'설치가 완료됐어요. 홈 화면이나 앱 목록에서 우리집을 열어 보세요.':'';
+ }
+ function mount(node){
+   if(!node)return;
+   const template=document.getElementById('install-template');
+   const frag=template.content.cloneNode(true);
+   const first=frag.querySelector('details[data-os="'+(isApple?'ios':'android')+'"]');
+   first.parentNode.prepend(first);
+   first.open=true;
+   node.replaceChildren(frag);
+   update();
+ }
+ window.addEventListener('beforeinstallprompt',event=>{
+   if(typeof event.prompt!=='function'||asApp())return;
+   event.preventDefault();
+   request=event;installed=false;msg='';update();
+ });
+ window.addEventListener('appinstalled',()=>{
+   request=null;installed=true;msg='';update();
+ });
+ if(mm.addEventListener)mm.addEventListener('change',update);
+ document.addEventListener('click',async event=>{
+   const clicked=event.target.closest('button[data-install-now],button[data-copy-address]');
+   if(!clicked||busy||asApp()||installed)return;
+   if(clicked.hasAttribute('data-copy-address')){
+     const address=new URL('./',location.href).href;
+     try{await navigator.clipboard.writeText(address);msg='주소를 복사했어요. Chrome 주소창에 붙여 넣으세요.'}
+     catch{window.prompt('이 주소를 복사해 Chrome에서 여세요.',address)}
+     update();return;
+   }
+   if(!request)return;
+   const action=request;request=null;busy=true;
+   try{
+     const outcome=action.prompt();
+     update();
+     const result=(await outcome)||await action.userChoice;
+     if(!installed)msg=result?.outcome==='accepted'?'설치를 요청했어요. 앱 목록에서 우리집을 확인하세요.':'나중에 브라우저 메뉴에서 다시 설치할 수 있어요.';
+   }catch{msg='아래 안내에 따라 브라우저 메뉴에서 설치해 주세요.'}
+   finally{busy=false;update()}
+ });
+ return {mount};
+})();
+</script></head><body>
+<template id="install-template">
+  <section data-install-guide aria-label="홈 화면 설치 안내">
+    <button type="button" data-install-now hidden>우리집 앱 설치</button>
+    <span role="status" data-install-msg></span>
+    <div data-methods>
+      <details data-os="android">
+        <summary>안드로이드에 설치하기</summary>
+        <p>Chrome 오른쪽 위 <b>⋮</b> 메뉴에서 <b>설치 및 바로가기 만들기 → 설치</b>를 누르세요.</p>
+        <p class="minor"><b>홈 화면에 추가</b>가 보이면 그 메뉴에서 <b>설치</b>를 선택하세요.</p>
+        <div data-external hidden>
+          <p class="minor">메신저나 다른 앱 안에서 보고 있다면 주소를 복사해 Chrome에서 여세요.</p>
+          <button type="button" data-copy-address>설치 주소 복사</button>
+        </div>
+      </details>
+      <details data-os="ios">
+        <summary>아이폰에 설치하기</summary>
+        <p>Safari에서 <b>공유 → 홈 화면에 추가</b>를 누르고 <b>웹 앱으로 열기</b>를 켠 뒤 <b>추가</b>를 누르세요.</p>
+        <p class="minor">홈 화면의 우리집 아이콘을 열고 열람 코드를 붙여 넣으세요.</p>
+      </details>
+    </div>
+  </section>
+  <span role="status" data-install-done></span>
+</template>
 <section id="gate"><img width="80" height="80" src="./apple-touch-icon.png" alt=""><h1>우리집 후보</h1><p>둘이 함께 고른 집과 새로 나온 월세 매물을 한곳에서 확인하세요.</p>
 <form id="unlock"><label for="pass">열람 코드</label><input id="pass" type="password" name="access" autocapitalize="none" spellcheck="false" autocomplete="off" required maxlength="100" placeholder="공유받은 코드를 붙여넣으세요"><div id="err" role="alert"></div><button type="submit">매물 목록 열기</button></form>
 <p style="font-size:14px">이 기기에 열람 코드가 저장됩니다. 개인 기기에서만 사용하세요.</p>
-<details open><summary>아이폰에 설치하기</summary><p>Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하고 <b>웹 앱으로 열기</b>를 켜세요. 홈 화면의 우리집 아이콘을 눌러 열람 코드를 입력하세요.</p></details></section>
+<div id="start-guide"></div></section>
+<script>appInstall.mount(document.getElementById("start-guide"))</script>
 <div hidden id="doolzip" lang="ko">
   <div id="dz-flash" role="status" aria-live="polite"></div>
   <div id="dz-main"></div>
@@ -491,7 +599,7 @@ function watchMobile(){
  return header('관심단지 '+w.length+'곳')+'<p class="sub">단지를 누르면 네이버 부동산에서 열립니다.</p>'+w.map(x=>{let url=nav(x.url);return (url?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'"':'<div')+' class="watchlink"><span>'+esc(x.name)+'</span>'+(url?'<strong>네이버 '+icon('external-link')+'</strong></a>':'</div>')}).join('')+'<div class="helper">'+a(state.modelContent.page,'공유 페이지에서 단지 수정')+'</div>';
 }
 function settingsUI(){
- return header('설치 및 설정')+'<div class="helper"><h3>아이폰 홈 화면에 추가</h3><p>Safari에서 공유 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 선택하세요. <b>웹 앱으로 열기</b>를 켜고 추가하세요.</p><p>앱에서 처음 열 때 열람 코드를 다시 입력할 수 있습니다.</p>'+btn('shareapp','설치 주소 공유')+btn('copycode','열람 코드 복사')+'<div class="tiny">코드를 아는 사람은 매물 목록을 열 수 있습니다.</div></div><div class="helper"><h3>두 사람이 함께 쓰는 기록</h3><p>매물 목록은 마지막 점검 결과를 불러옵니다. 이 앱의 찜과 개인 메모는 기기에 저장됩니다. 공동 메모와 단지 수정은 편집 권한이 있는 공유 페이지에서 이용하세요.</p>'+a(state.modelContent.page,'공유 페이지 열기')+btn('lock','이 기기에서 잠그기','danger')+'</div>'
+ return header('설치 및 설정')+'<div id="settings-guide"></div><div class="helper"><h3>함께 보는 매물 목록</h3>'+btn('shareapp','설치 주소 공유')+btn('copycode','열람 코드 복사')+'<div class="tiny">코드를 아는 사람은 매물 목록을 열 수 있습니다.</div></div><div class="helper"><h3>두 사람이 함께 쓰는 기록</h3><p>매물 목록은 마지막 점검 결과를 불러옵니다. 이 앱의 찜과 개인 메모는 기기에 저장됩니다. 공동 메모와 단지 수정은 편집 권한이 있는 공유 페이지에서 이용하세요.</p>'+a(state.modelContent.page,'공유 페이지 열기')+btn('lock','이 기기에서 잠그기','danger')+'</div>'
 }
 
 let watchBase='',previousY=0;
@@ -612,6 +720,7 @@ function totals(){
 function render(){
  const r=pick();if(!r&&['detail','edit'].includes(mode))mode='list';
  app.innerHTML=mode==='setting'?settingsUI():mode==='watch'?watchMobile():mode==='list'?listHTML():mode==='compare'?compare():mode==='detail'?view(r):listHTML();
+ if(mode==='setting')appInstall.mount(app.querySelector('#settings-guide'));
  if(standalone)app.insertAdjacentHTML('beforeend',dock());else if(mode!=='list')app.insertAdjacentHTML('afterbegin',dock()); if(mode==='compare')totals();
  if(window.lucide?.createIcons)window.lucide.createIcons({attrs:{width:16,height:16}});
  else for(const i of app.querySelectorAll('i[data-lucide]')){i.textContent=({'heart':i.closest('.liked')?'♥':'♡','plus':'+','columns-2':'','chevron-right':'','chevron-left':'','pencil':''})[i.dataset.lucide]||'';i.style.fontStyle='normal'}
@@ -723,3 +832,4 @@ window.addEventListener('online',()=>refresh(false));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh(false)});
 setInterval(()=>{if(!document.hidden)refresh(false)},15*60*1000);
 </script></body></html>
+
