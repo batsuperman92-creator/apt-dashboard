@@ -38,7 +38,7 @@ function filters(){
  const dates=[...new Set(data.records.flatMap(x=>[x.date,x.resume?.slice(0,10)]).filter(Boolean))].sort();
  days.replaceChildren(option('','전체 날짜'),...dates.map(d=>option(d,dayLabel(d)+(d===today()?' 오늘':''))),option('none','날짜 미정'));
  region.value=f.region;f.region=region.value;days.value=f.day;f.day=days.value;
- if(!f.region)region.value='';if(!f.day)days.value='';$('query').value=f.q;
+ if(!f.region)region.value='';if(!f.day)days.value='';if($('query').value!==f.q)$('query').value=f.q;
  if(f.cal&&!f.day&&!dates.some(d=>d.startsWith(month)))month=dates.at(-1)?.slice(0,7)||month;
 }
 function currentURL(id=''){
@@ -57,7 +57,7 @@ function showRow(x){
  const sub=x.resume?'<small class="sub">'+dayLabel(x.resume)+' '+x.resume.slice(11)+' 속개 공지</small>':'';
  let date=x.date?dayLabel(x.date)+'&nbsp; '+(x.time||'시각 미정'):(x.status==='무산·연기'?'미소집':'미정');
  const cell=(ic,val)=>'<span class="mobile">'+icon(ic)+'</span><span class="cell">'+esc(val)+'</span>';
- return '<tr class="record" data-id="'+x.id+'"><td class="school"><button aria-haspopup="dialog" aria-label="'+esc(x.name)+' 상세 보기">'+esc(x.name)+'</button></td><td>'+badge(x)+'</td><td><span class="mobile">'+icon('calendar')+'</span><span>'+date+'</span>'+sub+'</td><td>'+cell('pin',res&&x.id==='u20'?'속개 장소 미정':x.place||(x.status==='추진'?'미정':'미확인'))+'</td><td>'+cell('doc',x.summary)+'</td><td>'+icon('right')+'</td></tr>'
+ return '<tr class="record" data-id="'+x.id+'"><td class="school"><button aria-haspopup="dialog" aria-label="'+esc(x.name)+' 상세 보기">'+esc(x.name)+'</button></td><td>'+badge(x)+'</td><td><span class="mobile">'+icon('calendar')+'</span><span>'+date+'</span>'+sub+'</td><td>'+cell('pin',res&&['u13','u20'].includes(x.id)?'속개 장소 미정':x.place||(x.status==='추진'?'미정':'미확인'))+'</td><td>'+cell('doc',x.summary)+'</td><td>'+icon('right')+'</td></tr>'
 }
 function pages(){
  const end=Math.ceil(filtered.length/limit),p=f.page,a=Math.max(1,Math.min(p-2,end-4));
@@ -139,8 +139,8 @@ async function refresh(manual=false){
  if(busy)return;busy=true;$('reload').setAttribute('aria-busy','true');
  if(!data){const cache=cached();if(cache)accept(cache);try{accept(await getJSON('current.json'))}catch{}}
  try{
-   let p=await getJSON(feed+'?v='+Math.floor(Date.now()/300000));
-   if(data&&Date.parse(p.checkedAt)<Date.parse(data.checkedAt))throw Error('older');
+   let p=await getJSON(feed+'?v='+(manual?Date.now():Math.floor(Date.now()/300000)));
+   if(data&&Date.parse(p.checkedAt)<Date.parse(data.checkedAt)){p=await getJSON(feed+'?check='+Date.now());if(Date.parse(p.checkedAt)<Date.parse(data.checkedAt))throw Error('older')}
    accept(p);try{localStorage.setItem(cacheKey,JSON.stringify(p))}catch{}
    message(Date.now()-Date.parse(p.checkedAt)>14*3600000?'마지막 자료 확인 후 14시간이 지났습니다. 학교별 최신 공지를 함께 확인하세요.':'');
    if(manual)toast('최신 자료를 다시 확인했습니다.');
