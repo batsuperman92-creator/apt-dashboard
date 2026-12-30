@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전국 대학 학생총회 현황 | 캠퍼스 기록실</title>
+<meta name="description" content="조희대 대법원장 탄핵소추 관련 전국 대학 학생총회의 소집 일정, 장소, 정족수와 안건별 표결 결과를 출처와 함께 확인하세요.">
+<meta property="og:title" content="전국 대학 학생총회 현황">
+<meta property="og:description" content="조희대 대법원장 탄핵소추 관련 대학별 소집 일정과 표결 결과를 한눈에 살펴보세요.">
+<meta property="og:image" content="https://batsuperman92-creator.github.io/apt-dashboard/campus-assembly/college.webp">
+<meta property="og:type" content="website"><meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="current.json" as="fetch" crossorigin="anonymous">
+<script src="model.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#records">목록으로 바로가기</a>
+<header><div class="wrap top">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="35" height="35">캠퍼스 기록실</a>
+<nav><button id="about" class="plain"><i data-icon="info"></i>집계 기준</button>
+<button id="share" class="outline"><i data-icon="share"></i>공유<span class="wide">하기</span></button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="intro"><h1 id="title">전국 대학 학생총회 현황</h1>
+<p>조희대 대법원장 탄핵소추 관련 소집 일정과 의결 결과</p>
+<div class="stamp"><i data-icon="clock"></i><span id="stamp">기록을 불러오는 중입니다</span><button id="reload" title="최신 자료 다시 확인" aria-label="최신 자료 다시 확인"><i data-icon="refresh"></i></button></div>
+</div><img class="college" src="college.webp" width="1450" height="483" alt="">
+</section>
+<p id="message" role="status" hidden></p>
+<section aria-label="진행 상태별로 보기" class="stats" id="stats"></section>
+<section id="records" aria-label="대학별 기록">
+<div class="tools">
+<label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="대학명 또는 캠퍼스 검색" placeholder="대학명 또는 캠퍼스 검색" autocomplete="off"></label>
+<label class="select"><select id="region" aria-label="지역"><option value="">전체 지역</option></select><i data-icon="down"></i></label>
+<label class="select"><select id="dates" aria-label="소집일"><option value="">전체 날짜</option></select><i data-icon="down"></i></label>
+<div class="mode" role="group" aria-label="보기 방식"><button id="listBtn" aria-pressed="true"><i data-icon="list"></i>목록</button><button id="calBtn" aria-pressed="false"><i data-icon="calendar"></i>달력</button></div>
+<button id="download" class="outline" aria-label="검색 결과 CSV 내려받기" title="검색 결과를 엑셀에서 열 수 있는 CSV로 저장"><i data-icon="download"></i><span>CSV</span></button>
+</div>
+<div class="resultTop">
+<div><h2 id="heading">대학별 현황</h2><span class="count" id="count" aria-live="polite"></span><button class="plain clear" id="clear" hidden><i data-icon="reset"></i>초기화</button></div>
+<label class="select sort"><i data-icon="sort"></i><select id="order" aria-label="정렬 기준"><option value="smart">예정 일정순</option><option value="latest">최신 소집순</option><option value="first">오래된 소집순</option><option value="name">가나다순</option><option value="updated">최근 변경순</option></select><i data-icon="down"></i></label>
+</div>
+<div id="calendar" hidden></div><div class="tablewrap" id="tablewrap">
+<table><caption class="sr">대학별 학생총회 소집 일정과 결과</caption>
+<colgroup><col style="width:20%"><col style="width:13%"><col style="width:19%"><col style="width:23%"><col style="width:22%"><col style="width:3%"></colgroup>
+<thead><tr><th>대학명</th><th>진행 상태</th><th>소집 일시</th><th>장소</th><th>주요 안건·결과</th><th aria-label="상세 정보"></th></tr></thead><tbody id="rows"></tbody>
+</table></div>
+<div id="empty" hidden><i data-icon="search"></i><b>조건에 맞는 기록이 없습니다.</b><button class="outline" id="reset">전체 기록 보기</button></div>
+<div class="pager" id="pager"></div>
+</section>
+<noscript>자료 검색과 필터를 이용하려면 자바스크립트를 켜주세요.</noscript>
+<footer><div><strong>캠퍼스 기록실</strong><p>대학·캠퍼스별 소집과 추진 기록을 집계합니다. 일정은 주최 측 사정에 따라 바뀔 수 있습니다.</p></div><button class="plain" id="how">자료 출처와 집계 기준</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dTitle"><div class="dhead"><span id="kicker"></span><button id="close" aria-label="닫기"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
