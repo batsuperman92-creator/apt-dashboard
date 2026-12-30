@@ -24,6 +24,7 @@ const dayLabel=d=>d?d.slice(5,7)+'.'+d.slice(8,10)+' ('+weekdays[new Date(d.slic
 const when=t=>kst(new Date(t)).replace('T',' ').replaceAll('-','.');
 const badge=x=>'<span class="badge '+meta[status(x,at)][1]+'">'+meta[status(x,at)][0]+'</span>';
 const feed='https://raw.githubusercontent.com/batsuperman92-creator/apt-dashboard/campus-assembly-data/campus-assembly/current.json';
+const secondaryFeed=feed.replace('/campus-assembly-data/','/refs/heads/campus-assembly-data/');
 const cacheKey='campus-assembly-v1';
 let data,filtered=[],busy=false,toastTimer,at=now(),activeId='',detailOpen=false;
 const params=new URLSearchParams(location.search);
@@ -139,11 +140,16 @@ async function refresh(manual=false){
  if(busy)return;busy=true;$('reload').setAttribute('aria-busy','true');
  if(!data){const cache=cached();if(cache)accept(cache);try{accept(await getJSON('current.json'))}catch{}}
  try{
-   let p=await getJSON(feed+'?v='+(manual?Date.now():Math.floor(Date.now()/300000)));
-   if(data&&Date.parse(p.checkedAt)<Date.parse(data.checkedAt)){p=await getJSON(feed+'?check='+Date.now());if(Date.parse(p.checkedAt)<Date.parse(data.checkedAt))throw Error('older')}
-   accept(p);try{localStorage.setItem(cacheKey,JSON.stringify(p))}catch{}
-   message(Date.now()-Date.parse(p.checkedAt)>14*3600000?'마지막 자료 확인 후 14시간이 지났습니다. 학교별 최신 공지를 함께 확인하세요.':'');
-   if(manual)toast('최신 자료를 다시 확인했습니다.');
+   const version=manual?Date.now():Math.floor(Date.now()/300000);
+   let p=await getJSON(feed+'?v='+version).catch(()=>getJSON(secondaryFeed+'?v='+version));
+   if(data&&Date.parse(p.checkedAt)<Date.parse(data.checkedAt)){
+     const alt=await getJSON(secondaryFeed+'?check='+Date.now()).catch(()=>null);
+     if(alt&&Date.parse(alt.checkedAt)>Date.parse(p.checkedAt))p=alt;
+   }
+   accept(p);try{localStorage.setItem(cacheKey,JSON.stringify(data))}catch{}
+   const lag=Date.parse(p.checkedAt)<Date.parse(data.checkedAt);
+   message(Date.now()-Date.parse(data.checkedAt)>14*3600000?'마지막 자료 확인 후 14시간이 지났습니다. 학교별 최신 공지를 함께 확인하세요.':'');
+   if(manual)toast(lag?'더 최근에 저장된 기록을 유지했습니다.':'최신 자료를 다시 확인했습니다.');
  }catch{
    message(data?'갱신 서버에 연결하지 못해 마지막으로 저장된 기록을 표시합니다.':'기록을 불러오지 못했습니다. 새로고침 버튼으로 다시 시도하세요.');
    if(!data)$('stamp').textContent='자료 연결 실패';

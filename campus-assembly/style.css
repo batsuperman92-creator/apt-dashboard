@@ -46,3 +46,10 @@ footer{margin-top:30px;flex-direction:column;align-items:flex-start}dialog{width
  .tools .search{gap:6px;padding:0 10px}.tools .search input::placeholder{font-size:.88rem}
  .sort select{font-size:.8rem}.clear{font-size:.75rem}.resultTop{gap:5px}
 }
+
+@media(max-width:720px) {
+ .tools .select:has(#dates),.tools .select:has(#region){width:100%;max-width:100%;min-width:0}
+ .tools #dates,.tools #region{width:100%;max-width:100%;font-size:.855rem;padding-right:20px;padding-left:8px}
+ .tools .select svg{right:4px;width:14px}
+}
+@media(max-width:370px){.tools #dates,.tools #region{font-size:.8125rem;padding-left:6px;padding-right:17px}}
